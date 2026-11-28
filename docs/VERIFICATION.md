@@ -1,5 +1,26 @@
 # Báo cáo sửa và kiểm thử — 28/11/2026
 
+## Cập nhật đăng nhập cục bộ
+
+Theo yêu cầu chủ dự án, đăng nhập chấp nhận tên/email không theo định dạng và mật khẩu bất kỳ không rỗng. Tự tạo tài khoản cục bộ khi tên chưa có; cùng tên khôi phục cùng ID/giỏ. Mật khẩu nhập tại login không được lưu hoặc kiểm tra đúng/sai. Tài khoản tạo theo cách này không có chức năng đổi mật khẩu. Các mô tả kiểm thử xác thực nghiêm ngặt ở phần lịch sử bên dưới không còn áp dụng cho luồng login hiện tại.
+
+Kiểm thử dữ liệu cập nhật: 15 ca hồi quy, bao gồm tên không phải email, hợp nhất giỏ khách, tách giỏ theo tên, ID ổn định khi vào lại, không lưu password/hash và returnTo=cart.html.
+
+Kiểm tra Chrome trực tiếp: abc/1 vào cart.html thành công; hồ sơ không có password hoặc hash. Sau logout, đăng nhập ABC/different vẫn mở đúng giỏ gạo1 đơn vị và có checkout. Biểu mẫu đề xuất tự điền tên abc nhưng để trống email vì tên này không phải địa chỉ email. Không có console error; đã khôi phục dữ liệu thử.
+
+## Chuẩn bị đổi lịch sử commit bằng Git
+
+Script scripts/rewrite_commit_messages.py sử dụng Git CLI, tạo bản sao riêng và bundle sao lưu. Đã chạy local-preview thành công với5 commit hiện có tại máy; tree, tác giả, thời gian và cấu trúc merge được bảo toàn. Commit có message hoặc parent đổi sẽ bỏ chữ ký cũ vì chữ ký không còn hợp lệ; các bản gốc vẫn có trong bundle sao lưu.
+
+Chế độ --publish được chuẩn bị để clone nhánh main tại commit f0aa96bfc839236603849e68b5649240178bf07b, commit thay đổi trang giỏ/đăng nhập bằng message kỹ thuật tiếng Anh, rồi reword lịch sử và push bằng force-with-lease đúng head gốc. Không reset working tree của người dùng. Đã thử chạy nhưng bước clone thất bại vì không phân giải được github.com trong môi trường thực thi; gh cũng không kết nối được api.github.com. Chưa đổi lịch sử hoặc cập nhật thay đổi mới lên GitHub.
+
+## Cập nhật trang giỏ hàng riêng
+
+- Thêm cart.html; products.html và account.html không còn phần tử basket. Mọi liên kết giỏ dẫn tới cart.html.
+- Kiểm tra Chrome: thêm gạo từ danh mục, mở giỏ, khách chọn đăng nhập, chuyển sang đăng ký vẫn giữ returnTo=cart.html. Sau đăng ký quay lại giỏ với đúng hàng đã chọn; tăng số lượng từ1 lên2 và lưu đơn thành công. Lịch sử tài khoản hiển thị đơn, không nhúng giỏ.
+- Liên kết products.html#basket cũ chuyển sang cart.html. Giỏ có checkout không tràn ngang ở360/390/768/1024/1280/1440/1920px. Không có console error trong lượt kiểm tra này. Đã khôi phục dữ liệu trình duyệt sau thử nghiệm.
+- Kiểm tra cấu trúc cập nhật cho12 trang. Kết quả lịch sử ở các mục dưới đây mô tả phiên bản trước khi tách trang giỏ.
+
 > Cập nhật sau nghiệm thu: theo yêu cầu chủ dự án, các chú thích về bản mô phỏng/lưu cục bộ được gỡ khỏi giao diện. Nhãn “đơn hàng mẫu” chuyển thành “đơn hàng”; thông báo chỉ xác nhận đã lưu. Những mô tả giao diện bên dưới phản ánh thời điểm kiểm thử trước thay đổi câu chữ này. Giới hạn kỹ thuật vẫn giữ trong README.
 
 ## Phạm vi đối chiếu

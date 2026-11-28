@@ -4,6 +4,10 @@
 
 ### Updated
 
+- Cho phép đăng nhập bằng tên/email và mật khẩu bất kỳ không rỗng, không cần đăng ký; tên đăng nhập giữ ID/giỏ ổn định và không lưu mật khẩu nhập để demo.
+
+- Tách giỏ và checkout sang cart.html, cập nhật toàn bộ liên kết và quay lại giỏ sau đăng nhập/đăng ký; hỗ trợ chuyển hướng liên kết giỏ cũ.
+
 - Gỡ các chú thích mô phỏng/lưu trên thiết bị khỏi giao diện theo yêu cầu; nhãn và thông báo dùng cách diễn đạt ngắn gọn, không tuyên bố đã gửi cửa hàng hay đã thanh toán.
 
 ### Fixed

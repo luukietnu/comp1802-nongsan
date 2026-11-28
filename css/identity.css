@@ -1743,6 +1743,9 @@ footer a:hover {
 }
 
 /* Content sizing and layouts shared by the account and suggestion flows. */
+.cart-page-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.cart-page-heading h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0; }
+.page-cart #basket { margin-top: 24px; }
 input, select, textarea { font-size: 1rem; }
 button, .button { min-height: 44px; }
 button:disabled { opacity: .65; cursor: wait; }

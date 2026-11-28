@@ -28,7 +28,7 @@
       </div>
       <div class="market-account">
         <a data-account-link href="login.html">Tài khoản</a>
-        <a href="products.html#basket" class="cart-link-btn cart-link-text">Giỏ đi chợ <span class="badge-count cart-count-badge">0</span> →</a>
+        <a href="cart.html" class="cart-link-btn cart-link-text">Giỏ đi chợ <span class="badge-count cart-count-badge">0</span> →</a>
       </div>
     </div>
     <nav class="market-menu" aria-label="Điều hướng chính">
@@ -55,11 +55,11 @@
         <p>Đăng nhập để lưu giỏ hàng riêng và xem lịch sử đơn hàng của bạn.</p>
         <div id="account"></div>
         <form data-form="login">
-          <label>Địa chỉ email
-            <input name="email" type="email" placeholder="Ví dụ: khachhang@gmail.com" required autocomplete="username">
+          <label>Tài khoản hoặc email
+            <input name="email" type="text" placeholder="Nhập tài khoản hoặc email" required maxlength="254" autocomplete="username">
           </label>
           <label>Mật khẩu
-            <input name="password" type="password" placeholder="Nhập mật khẩu của bạn" required autocomplete="current-password">
+            <input name="password" type="password" placeholder="Nhập mật khẩu" required maxlength="256" autocomplete="off">
           </label>
           <button type="submit" class="button" style="width: 100%;">Đăng nhập</button>
         </form>

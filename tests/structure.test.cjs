@@ -9,6 +9,8 @@ for(const file of readdirSync('.').filter(f=>f.endsWith('.html'))){
   assert.ok(/<html lang="vi">/.test(html),file+' language');
   assert.equal((html.match(/aria-current="page"/g)||[]).length,file==='manage.html'||['account.html','login.html','register.html','change-password.html'].includes(file)?0:1,file+' active menu');
   assert.ok(!/data-form="manage"|data-delete-product|manage-orders-list/.test(html),file+' public management removed');
+  assert.equal(html.includes('id="basket"'),file==='cart.html',file+' cart lives on its own page');
+  assert.ok(!html.includes('products.html#basket'),file+' cart links use the dedicated page');
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
     const url=m[1].replace(/&amp;/g,'&');
     if(/^(https?:|mailto:|tel:|#)/.test(url))continue;

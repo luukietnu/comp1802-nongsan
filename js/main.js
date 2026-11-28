@@ -4,6 +4,13 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Keep previously shared basket links working after moving checkout to its own page.
+function redirectLegacyBasket() {
+  if (location.hash === '#basket' && /\/(products|account)\.html$/.test(location.pathname)) location.replace('cart.html');
+}
+redirectLegacyBasket();
+window.addEventListener('hashchange', redirectLegacyBasket);
 function say(s) {
   const st = $('#status');
   if (st) {
@@ -373,7 +380,7 @@ function basket() {
             </label>
             <button type="submit" class="button btn-submit-order">Lưu đơn hàng</button>
           </form>
-        </div>` : `<a class="button" href="login.html?returnTo=products.html%23basket">Đăng nhập để đặt hàng</a>`}
+        </div>` : `<a class="button" href="login.html?returnTo=cart.html">Đăng nhập để đặt hàng</a>`}
       ` : `
         <div class="basket-empty">
           <p>Giỏ đi chợ của bạn đang trống.</p>
@@ -551,7 +558,7 @@ function renderFeedbacks() {
 }
 renderFeedbacks();
 
-// Account UI and private history are always derived from a registered user.
+// Account UI and order history follow the current local account.
 function renderAccount() {
   const u = Store.user();
   $$('[data-account-link]').forEach(a => { a.href = u ? 'account.html' : 'login.html'; a.textContent = u ? `Chào, ${u.name}` : 'Tài khoản'; });
@@ -566,8 +573,13 @@ function renderAccount() {
     location.replace(Store.returnTo(new URLSearchParams(location.search).get('returnTo')));
     return;
   }
+  if (path === 'change-password.html' && u?.demo) {
+    $('#main').hidden = true;
+    location.replace('account.html');
+    return;
+  }
   const el = $('#account');
-  if (el) el.innerHTML = u ? `<div class="user-profile-badge"><p>Họ tên: <strong>${esc(u.name)}</strong></p><p>Email: ${esc(u.email)}</p><div class="actions"><a class="button secondary" href="change-password.html">Đổi mật khẩu</a><button type="button" id="logout">Đăng xuất</button></div></div>` : '';
+  if (el) el.innerHTML = u ? `<div class="user-profile-badge"><p>Họ tên: <strong>${esc(u.name)}</strong></p><p>${u.demo ? 'Tài khoản' : 'Email'}: ${esc(u.email)}</p><div class="actions">${u.demo ? '' : '<a class="button secondary" href="change-password.html">Đổi mật khẩu</a>'}<button type="button" id="logout">Đăng xuất</button></div></div>` : '';
   $('#logout')?.addEventListener('click', () => {
     try { Store.logout(); cart = Store.cart(); updateCartBadge(); basket(); renderAccount(); renderOrderHistory(); }
     catch { say('Không thể đăng xuất vì bộ nhớ đang bị chặn.'); }
@@ -583,15 +595,25 @@ function renderOrderHistory() {
 }
 renderAccount();
 
+// Preserve the checkout destination when switching between login and registration.
+if (/\/(login|register)\.html$/.test(location.pathname)) {
+  const destination = new URLSearchParams(location.search).get('returnTo');
+  if (destination && Store.returnTo(destination) === destination) {
+    $$('#main a[href="login.html"], #main a[href="register.html"]').forEach(a => {
+      a.href = a.getAttribute('href') + '?' + new URLSearchParams({returnTo:destination});
+    });
+  }
+}
+
+const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length<=254;
+const validPhone = s => /^(?:0\d{9,10}|\+84\d{9,10})$/.test(s);
 const suggestionForm = $('[data-form="suggestion"]');
 if (suggestionForm) {
   suggestionForm.elements.category.innerHTML = '<option value="">Chọn danh mục</option>' + [...CONFIG.categories,'Khác'].map(c=>`<option>${esc(c)}</option>`).join('');
   suggestionForm.elements.productName.value = (new URLSearchParams(location.search).get('q') || '').slice(0,120);
   const u = Store.user();
-  if (u) { suggestionForm.elements.name.value = u.name; suggestionForm.elements.email.value = u.email; }
+  if (u) { suggestionForm.elements.name.value = u.name; if (validEmail(u.email)) suggestionForm.elements.email.value = u.email; }
 }
-const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length<=254;
-const validPhone = s => /^(?:0\d{9,10}|\+84\d{9,10})$/.test(s);
 function textField(data, field, max, required = false) {
   const value = String(data[field] || '').trim();
   if ((required && !value) || value.length>max) throw Error('Vui lòng điền đầy đủ thông tin và đúng giới hạn độ dài.');
@@ -617,7 +639,12 @@ document.addEventListener('submit', async e => {
   const ownerBefore = Store.user()?.id;
   try {
     if (!f.checkValidity()) { f.reportValidity(); return; }
-    if (['register','login','password'].includes(type)) {
+    if (type === 'login') {
+      const identifier = textField(data, 'email', 254, true);
+      if (!data.password || data.password.length > 256) throw Error('Vui lòng nhập mật khẩu (tối đa 256 ký tự).');
+      Store.loginDemo(identifier);
+      location.assign(Store.returnTo(new URLSearchParams(location.search).get('returnTo')));
+    } else if (['register','password'].includes(type)) {
       if (!window.isSecureContext || !crypto.subtle) throw Error('Hãy mở website bằng HTTPS hoặc localhost để sử dụng tài khoản.');
       const users = Store.users();
       const email = String(data.email || '').trim().toLowerCase();
@@ -636,15 +663,12 @@ document.addEventListener('submit', async e => {
         if (latest.some(x=>x.email===email)) throw Error('Email đã đăng ký.');
         Store.write('users',[...latest,u]);
       } else {
-        u = type==='password' ? Store.user() : users.find(x=>x.email===email);
-        const password = type==='password' ? data.old : data.password;
-        if (!u || u.hash!==await Store.digest(password,u.salt,u.passwordVersion)) throw Error('Email hoặc mật khẩu không chính xác.');
+        u = Store.user();
+        if (!u || u.demo || u.hash!==await Store.digest(data.old,u.salt,u.passwordVersion)) throw Error('Mật khẩu hiện tại không chính xác.');
         if (Store.user()?.id!==ownerBefore) throw Error('Phiên đăng nhập đã thay đổi. Vui lòng thử lại.');
-        if (type==='password') {
-          if (data.password.length<8 || data.password.length>256) throw Error('Mật khẩu cần từ 8 đến 256 ký tự.');
-          if (data.password!==data.confirm) throw Error('Mật khẩu xác nhận không khớp.');
-          await Store.setPassword(u,data.password);
-        } else if (u.passwordVersion!=='pbkdf2-v1') await Store.setPassword(u,data.password);
+        if (data.password.length<8 || data.password.length>256) throw Error('Mật khẩu cần từ 8 đến 256 ký tự.');
+        if (data.password!==data.confirm) throw Error('Mật khẩu xác nhận không khớp.');
+        await Store.setPassword(u,data.password);
         const latest = Store.users();
         const index = latest.findIndex(x=>x.id===u.id);
         if (index<0 || Store.user()?.id!==ownerBefore) throw Error('Tài khoản hoặc phiên đã thay đổi.');

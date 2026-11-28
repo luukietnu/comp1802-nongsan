@@ -81,6 +81,18 @@ const Store = (() => {
     write('session', {id:u.id, name:u.name, email:u.email});
   }
   function logout() { recoverOrder(user()); write('session', null); }
+  function loginDemo(identifier) {
+    const email = String(identifier || '').trim().toLowerCase();
+    if (!email || email.length > 254) throw Error('Vui lòng nhập tên tài khoản hoặc email (tối đa 254 ký tự).');
+    const all = users();
+    let u = all.find(x => x.email === email);
+    if (!u) {
+      u = {id:uuid(), name:(email.split('@')[0] || email).slice(0,100), email, demo:true, createdAt:new Date().toISOString()};
+      write('users', [...all, u]);
+    }
+    login(u);
+    return u;
+  }
   function totals(value) {
     const subtotal = normalize(value).reduce((s,x) => s + CONFIG.items.find(p=>p.id===x.id).price*x.qty, 0);
     const shipping = subtotal && subtotal < 200000 ? 25000 : 0;
@@ -101,8 +113,8 @@ const Store = (() => {
     u.hash = await digest(password, u.salt, u.passwordVersion);
   }
   function returnTo(value) {
-    if (typeof value !== 'string' || !/^(products|account|suggest|index)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
+    if (typeof value !== 'string' || !/^(products|account|suggest|index|cart)\.html(?:[?#][^\\]*)?$/.test(value)) return 'account.html';
     return value;
   }
-  return {prefix, uuid, read, write, array, users, user, cartName, normalize, migrate, cart, setCart, login, logout, totals, digest, setPassword, returnTo};
+  return {prefix, uuid, read, write, array, users, user, cartName, normalize, migrate, cart, setCart, login, loginDemo, logout, totals, digest, setPassword, returnTo};
 })();
