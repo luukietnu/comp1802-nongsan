@@ -378,7 +378,7 @@ function basket() {
             <label>Ghi chú cho nhà vườn (tùy chọn)
               <input name="note" type="text" placeholder="Ví dụ: Trái chín vừa, rau chọn lá non...">
             </label>
-            <button type="submit" class="button btn-submit-order">Lưu đơn hàng</button>
+            <button type="submit" class="button btn-submit-order">Đặt hàng</button>
           </form>
         </div>` : `<a class="button" href="login.html?returnTo=cart.html">Đăng nhập để đặt hàng</a>`}
       ` : `
@@ -586,12 +586,36 @@ function renderAccount() {
   });
   renderOrderHistory();
 }
-function renderOrderHistory() {
+  function renderOrderSuccess(order) {
+    const el = $('#cart-section');
+    if (!el) return;
+    el.innerHTML = `<div class="order-success-card">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="order-success-title" tabindex="-1">Đặt đơn hàng nông sản thành công!</h2>
+      <p class="order-code">Mã đơn hàng của bạn: <strong>#${esc(order.code)}</strong></p>
+      <div class="order-summary-box">
+        <p><strong>Người nhận:</strong> ${esc(order.name)} - ${esc(order.phone)}</p>
+        <p><strong>Địa chỉ nhận:</strong> ${esc(order.address)}</p>
+        <p><strong>Khung giờ giao:</strong> ${esc(order.timeslot)}</p>
+        <p><strong>Phương thức:</strong> ${esc(order.payment)}</p>
+        <p class="order-success-total"><strong>Tổng thanh toán:</strong> <span>${money(order.total)}</span></p>
+      </div>
+      <p class="order-thanks">Cảm ơn bạn đã ủng hộ nông sản địa phương!</p>
+      <div class="order-success-actions">
+        <a class="button" href="products.html">Tiếp tục đi chợ</a>
+        <a class="button outline" href="account.html">Xem lịch sử đơn hàng</a>
+      </div>
+    </div>`;
+    $('#order-success-title')?.focus({preventScroll:true});
+    el.scrollIntoView({block:'start'});
+  }
+
+  function renderOrderHistory() {
   const el = $('#order-history');
   if (!el) return;
   const u = Store.user();
   const orders = u ? Store.array('orders').filter(o => o && o.userId === u.id) : [];
-  el.innerHTML = '<h2>Lịch sử đơn hàng</h2>' + (orders.length ? orders.map(o=>`<article class="order-item-card"><div class="order-head"><strong>Đơn #${esc(o.code)}</strong><time>${esc(new Date(o.date).toLocaleString('vi-VN'))}</time></div><p>Trạng thái: Đã lưu</p><p>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.address)}</p><ul>${(Array.isArray(o.itemsDetail) ? o.itemsDetail : []).filter(Boolean).map(x=>`<li>${esc(x.name)}: ${esc(x.qty)} × ${money(x.price)} = ${money(x.qty*x.price)}</li>`).join('')}</ul><p>Tiền sản phẩm: ${money(o.subtotal)} · Phí vận chuyển: ${money(o.shipping)}</p><p><strong>Tổng: ${money(o.total)}</strong></p><p>${esc(o.timeslot)} · ${esc(o.payment)}</p></article>`).join('') : '<p>Bạn chưa có đơn hàng nào.</p>');
+  el.innerHTML = '<h2>Lịch sử đơn hàng</h2>' + (orders.length ? orders.map(o=>`<article class="order-item-card"><div class="order-head"><strong>Đơn #${esc(o.code)}</strong><time>${esc(new Date(o.date).toLocaleString('vi-VN'))}</time></div><p>Trạng thái: Đã đặt hàng</p><p>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.address)}</p><ul>${(Array.isArray(o.itemsDetail) ? o.itemsDetail : []).filter(Boolean).map(x=>`<li>${esc(x.name)}: ${esc(x.qty)} × ${money(x.price)} = ${money(x.qty*x.price)}</li>`).join('')}</ul><p>Tiền sản phẩm: ${money(o.subtotal)} · Phí vận chuyển: ${money(o.shipping)}</p><p><strong>Tổng: ${money(o.total)}</strong></p><p>${esc(o.timeslot)} · ${esc(o.payment)}</p></article>`).join('') : '<p>Bạn chưa có đơn hàng nào.</p>');
 }
 renderAccount();
 
@@ -709,7 +733,7 @@ document.addEventListener('submit', async e => {
       if (!u) throw Error('Vui lòng đăng nhập tài khoản để tiếp tục đặt hàng.');
       // If the previous order was saved but cart clearing failed, recover and stop this submit.
       const pending=Store.array('orders').find(o=>o && o.userId===u.id && o.cartCleared===false);
-      if (pending) { Store.cart(u); syncUI(); say('Đã khôi phục đơn hàng trước đó. Xem lịch sử tài khoản.'); return; }
+        if (pending) { Store.cart(u); syncUI(); renderOrderSuccess(pending); say('Đặt hàng thành công! Mã đơn: #' + pending.code); return; }
       const value={};
       for (const [field,max,required] of [['name',100,true],['phone',20,true],['address',500,true],['timeslot',80,true],['payment',80,true],['note',1000]]) value[field]=textField(data,field,max,required);
       if (!validPhone(value.phone)) throw Error('Số điện thoại không hợp lệ.');
@@ -723,9 +747,8 @@ document.addEventListener('submit', async e => {
       Store.write('orders',[order,...orders]);
       try { Store.cart(u); } catch { say('Đơn hàng đã lưu; chưa thể dọn giỏ. Hãy cho phép lưu trữ và tải lại để khôi phục, không cần đặt lại.'); return; }
       syncUI();
-      const el=$('#cart-section');
-      if (el) el.innerHTML=`<div class="order-success-card"><h2>Đơn hàng đã được lưu</h2><p>Mã đơn: <strong>${esc(code)}</strong></p><p>Tổng: ${money(order.total)}</p><a class="button" href="account.html">Xem lịch sử đơn hàng</a></div>`;
-      say('Đã lưu đơn hàng của bạn.');
+        renderOrderSuccess(order);
+        say('Đặt hàng thành công! Mã đơn: #' + code);
     }
   } catch (err) {
     say(err.name==='QuotaExceededError' || err.name==='SecurityError' ? 'Không thể lưu dữ liệu: bộ nhớ đầy hoặc bị chặn. Thông tin đã nhập được giữ lại.' : err.message || 'Không thể xử lý yêu cầu.');

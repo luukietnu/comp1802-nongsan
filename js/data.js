@@ -116,7 +116,7 @@ const CONFIG = {
       "unit": "Túi 1kg",
       "origin": "Lạc Dương, Lâm Đồng",
       "cert": "VietGAP",
-      "image": "images/products/khoai-lang-mat.webp",
+      "image": "images/products/khoai-lang-mat-ruot-vang.webp",
       "badge": "VietGAP",
       "description": "Khoai lang mật trồng vùng chân núi Langbiang, củ thuôn đều, ruột vàng cam dẻo ngọt, tươm mật khi nướng hoặc hấp.",
       "specs": [
@@ -192,7 +192,7 @@ const CONFIG = {
       "unit": "Quả 1 - 1.2kg",
       "origin": "Buôn Ma Thuột, Đắk Lắk",
       "cert": "Hữu cơ PGS",
-      "image": "images/products/bi-do-ho-lo.webp",
+      "image": "images/products/bi-do-ho-lo-cat-doi.webp",
       "badge": "Hữu cơ PGS",
       "description": "Bí đỏ hồ lô ruột vàng ươm, ruột đặc ít hạt, vị dẻo bùi tự nhiên, thích hợp nấu canh thịt, hầm xương hoặc làm sữa hạt.",
       "specs": [

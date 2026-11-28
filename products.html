@@ -99,7 +99,12 @@
 
     <!-- Modal xem chi tiết sản phẩm -->
     <dialog id="detail" aria-label="Chi tiết nông sản">
-      <button id="close-detail" aria-label="Đóng cửa sổ">✕</button>
+      <div class="detail-dialog-header">
+        <strong>Chi tiết nông sản</strong>
+        <button id="close-detail" type="button" aria-label="Đóng cửa sổ">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <div id="detail-body"></div>
     </dialog>
 

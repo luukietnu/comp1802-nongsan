@@ -100,9 +100,18 @@ Schema cũ: users không ID, session email/name, cart chung, items tùy ý, orde
 
 ## Hạn chế chưa hoàn tất
 
-- Các ảnh đã đúng loại chủ thể, nhưng chưa có căn cứ xác nhận đúng giống/vùng trồng thương mại. Khoai nguyên củ chưa lộ ruột vàng cam; đậu chưa tách hạt xác minh lòng xanh; bí chưa có mặt cắt. Ảnh bắp gồm bắp nếp trắng ngà và tím, bưởi có túi bảo vệ nên chưa lộ múi hồng. Không coi đây là bằng chứng ảnh chụp sản phẩm tại vùng trồng ghi trong dữ liệu.
+- Các ảnh đã đúng loại chủ thể, nhưng chưa có căn cứ xác nhận đúng giống/vùng trồng thương mại. Khoai và bí đã có mặt cắt; đậu chưa tách hạt xác minh lòng xanh. Ảnh bắp gồm bắp nếp trắng ngà và tím, bưởi có túi bảo vệ nên chưa lộ múi hồng. Không coi đây là bằng chứng ảnh chụp sản phẩm tại vùng trồng ghi trong dữ liệu.
 - Banner và ảnh mật ong giữ nguyên từ repository; chưa có hồ sơ nguồn/giấy phép riêng từ tác giả. 11 ảnh mới có nguồn và giấy phép đã kiểm tra tại Wikimedia Commons trong images/SOURCES.md.
 - Chưa có trọn bộ tệp screenshot trước/sau theo checklist. Đã chụp và quan sát một số màn hình trong phiên kiểm thử; thao tác xuất ảnh qua liên kết dữ liệu bị chính sách trình duyệt chặn, không tiếp tục bằng cách lách hạn chế. Không tạo ảnh giả. Ảnh chụp có dữ liệu autofill không đưa vào bàn giao.
 - Chưa chạy workflow Jekyll trên GitHub hoặc deploy. Tiến trình HTTP riêng trong sandbox không nhận được kết nối do giới hạn socket; đã dùng HTTP preview hiện có để kiểm thử trình duyệt. Không có npm build trong dự án.
 - Bộ kiểm tra hiện tại chưa bao phủ tự động mọi mã case AUTH/SUG/ORD của master prompt (ví dụ đổi mật khẩu qua UI, submit lặp trong mọi thời điểm bất đồng bộ, kiểm tra focus mọi thành phần). Không tuyên bố toàn bộ checklist PASS.
 - localStorage không phải giao dịch server: không đảm bảo chống mọi race ghi đồng thời giữa nhiều tab. Website là bản mô phỏng, không có phân quyền/tính toàn vẹn dữ liệu cấp server.
+
+
+## Cập nhật theo ghi chú ngày 28/11/2026
+
+- Trang thành công có dấu kiểm, mã đơn, người nhận và điện thoại, địa chỉ, khung giờ, phương thức, tổng thanh toán; nút tiếp tục đi chợ và lịch sử. Chỉ hiện sau khi lưu đơn thành công; phục hồi đơn chờ không tạo đơn trùng.
+- Kiểm tra Chrome localhost: đặt một đơn COD 50.000đ, thông tin có ký tự `<` và `>` hiển thị dưới dạng văn bản; focus đến tiêu đề thành công. Ở390x844 không tràn ngang.
+- Nút đóng chi tiết có màu tối trên nền trắng, kích thước44x44; header giữ nguyên khi nội dung cuộn ở390x844. Escape đóng dialog và trả focus về nút Chi tiết.
+- Hai ảnh mới đã xem trực tiếp: khoai ruột vàng cam và bí hồ lô cắt đôi. Đường dẫn mới tránh cache ảnh cũ; nguồn/giấy phép trong images/SOURCES.md. Một số ảnh lazy-load ngoài màn hình chưa tải cho đến khi cuộn đến, đây là hành vi dự kiến.
+- tests/order-success.test.cjs kiểm tra đủ thông tin xác nhận, escape thông tin khách, liên kết và focus. Chạy cùng15 kiểm tra state và kiểm tra cấu trúc12 trang.

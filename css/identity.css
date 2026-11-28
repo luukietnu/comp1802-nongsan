@@ -1320,21 +1320,33 @@ dialog#detail::backdrop {
 }
 
 #close-detail {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 10;
   background: #fff;
+  color: var(--ink, #243323);
   border: 1px solid var(--line);
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: var(--font-button);
 }
+
+dialog#detail[open] { display: flex; flex-direction: column; overflow: hidden; }
+.detail-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+#detail-body { overflow-y: auto; min-height: 0; }
+#close-detail:hover { background: var(--accent-light); }
+#close-detail:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.order-success-card { padding: clamp(24px, 5vw, 60px) 16px; overflow-wrap: anywhere; }
+.order-success-card > p { margin-inline: auto; }
+.order-summary-box { max-width: 620px; padding: clamp(16px, 3vw, 28px); }
+.order-summary-box p { max-width: none; line-height: 1.7; }
+.order-success-total span { color: var(--accent); font-size: 1.4rem; }
+.order-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 
 .detail-container {
   display: grid;

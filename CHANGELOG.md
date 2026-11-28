@@ -42,3 +42,6 @@
 - Ảnh khoai/đậu chưa chứng minh đúng giống; bắp gồm nếp trắng và tím, bí chưa có mặt cắt. Không khẳng định vùng trồng của ảnh.
 - Hai ảnh kế thừa cần bổ sung quyền sử dụng từ tác giả repository.
 - Chưa có đủ bộ tệp ảnh trước/sau cho mọi màn hình; xem báo cáo nghiệm thu.
+
+- Khôi phục màn hình đặt hàng thành công với đầy đủ thông tin giao nhận và nút tiếp tục đi chợ.
+- Thay ảnh khoai ruột vàng cam và bí hồ lô cắt đôi; sửa nút đóng chi tiết 44px, luôn hiện khi cuộn.
