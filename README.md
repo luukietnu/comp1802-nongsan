@@ -16,7 +16,7 @@ Website mang lại trải nghiệm mua sắm thực phẩm sạch tiện lợi v
 
 ```
 organic/
-├── index.html              # Trang chủ: Banner, 4 cam kết vàng, nông sản nổi bật, gợi ý hôm nay nên mua gì
+├── index.html              # Trang chủ: Banner, cam kết dịch vụ, nông sản nổi bật, combo gợi ý
 ├── products.html           # Gian hàng nông sản & Giỏ hàng: Lọc danh mục, tìm kiếm, combo gợi ý & giỏ đi chợ
 ├── about.html              # Câu chuyện nhà vườn: Triết lý canh tác 3 KHÔNG, sứ mệnh hỗ trợ nông dân địa phương
 ├── contact.html            # Liên hệ: Địa chỉ kho đóng gói, hotline, biểu mẫu hỗ trợ & hợp tác cung ứng
@@ -39,15 +39,15 @@ organic/
 
 ## 3. Các tính năng chính (Key Features)
 
-1. **Gợi ý hôm nay nên mua món gì khi bấm tìm kiếm (Interactive Buying Suggestions):**
-   - Khi nhấp vào thanh tìm kiếm ở Header hoặc trang Sản phẩm, dropdown hiển thị ngay:
-     - **🛒 GỢI Ý HÔM NAY MUA MÓN GÌ?**: Các mặt hàng nông sản tươi ngon, bán chạy nhất trong ngày kèm hình ảnh sắc nét, giá bán và nút `+ Mua ngay` tiện lợi.
-     - **💡 GỢI Ý MUA THEO NHU CẦU BỮA ĂN**: Các thẻ tag nhanh như *Rau nấu canh ngọt mát*, *Trái cây vắt nước bổ sung vitamin*, *Thực dưỡng & Ngũ cốc nguyên cám*, *Món xào giòn ngọt*, *Đặc sản quà tặng vùng cao*.
-   - Tìm kiếm thời gian thực: Khi nhập từ khóa (tên món, nguồn gốc, loại nông sản), hệ thống tự động lọc các mặt hàng phù hợp.
+1. **Gợi ý nông sản khi tìm kiếm (Search Suggestions):**
+   - Khi nhấp vào thanh tìm kiếm ở Header hoặc trang Sản phẩm, menu gợi ý hiển thị:
+     - **Gợi ý chọn mua hôm nay**: Các mặt hàng nông sản tiêu biểu trong ngày kèm hình ảnh, xuất xứ, giá bán và nút `+ Mua ngay`.
+     - **Chọn nhanh theo nhu cầu**: Các thẻ gợi ý như *Rau nấu canh*, *Rau trộn salad*, *Cam vắt nước*, *Gạo lứt ăn kiêng*, *Khoai bắp ăn sáng*, *Mật ong rừng*, *Nấm khô nấu canh*, *Bưởi tráng miệng*.
+   - Tìm kiếm thời gian thực: Tự động lọc danh sách theo tên nông sản, danh mục hoặc xuất xứ địa phương khi gõ từ khóa.
 
-2. **Combo gợi ý mua sắm thông minh (Produce Buying Combos):**
-   - Danh sách các combo mua sắm được chọn lọc: *Combo Nấu Canh Thanh Nhiệt Bữa Trưa*, *Set Trái Cây Miệt Vườn Nạp Vitamin*, *Combo Thực Dưỡng Bổ Huyết*, *Combo Bữa Sáng Năng Lượng Đơn Giản*, *Set Quà Đặc Sản Vùng Cao Tây Bắc*, *Combo Rau Xào Giòn Ngọt Bữa Tối*.
-   - Mỗi combo hiển thị hình ảnh minh họa, danh sách các nông sản thành phần kèm giá và nút **Mua trọn combo** để thêm tất cả nguyên liệu vào giỏ hàng chỉ với 1 cú click.
+2. **Combo nông sản theo nhu cầu bữa ăn:**
+   - Các gói combo phân chia hợp lý: *Combo rau củ nấu canh gia đình*, *Combo trái cây bổ sung vitamin*, *Combo gạo lứt & đậu đen xanh lòng*, *Combo nấm hương Sa Pa & mật ong rừng*, *Combo khoai mật & bắp nếp ăn sáng*, *Combo bí đỏ hồ lô & hạt sen sấy*.
+   - Hiển thị hình ảnh, danh sách nông sản thành phần, đơn giá từng món và nút **Mua trọn bộ này** thêm toàn bộ nguyên liệu vào giỏ với 1 click.
 
 3. **Danh mục 12 nông sản sạch địa phương:**
    - *Rau củ hữu cơ*: Rau cải thìa thủy canh Đà Lạt, Cà chua bi hữu cơ Đơn Dương, Khoai lang mật Langbiang, Bắp nếp sáp Hóc Môn, Bí đỏ hồ lô Đắk Lắk.

@@ -676,8 +676,19 @@ main {
 }
 
 .commit-icon {
-  font-size: 26px;
-  line-height: 1;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 8px;
+  background: #f0f6ed;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.commit-icon svg {
+  display: block;
 }
 
 .commit-info h3 {

@@ -218,8 +218,8 @@ function initSearchSuggestions() {
 
       dropdown.innerHTML = `
         <div class="sugg-header">
-          <span>🛒 <strong>GỢI Ý HÔM NAY MUA MÓN GÌ?</strong></span>
-          <small class="sugg-hint">${q ? `Món phù hợp với "${esc(keyword)}"` : 'Top nông sản tươi hái sớm hôm nay'}</small>
+          <span><strong>Gợi ý chọn mua hôm nay</strong></span>
+          <small class="sugg-hint">${q ? `Kết quả cho "${esc(keyword)}"` : 'Mặt hàng phổ biến trong ngày'}</small>
         </div>
         <div class="sugg-items-list">
           ${recommendedItems.length ? recommendedItems.map(p => `
@@ -231,22 +231,22 @@ function initSearchSuggestions() {
               </div>
               <button type="button" class="btn-sugg-buy" data-add="${p.id}" title="Thêm vào giỏ">+ Mua ngay</button>
             </div>
-          `).join('') : '<p class="sugg-empty">Không tìm thấy món nông sản phù hợp. Bạn hãy thử từ khóa khác nhé!</p>'}
+          `).join('') : '<p class="sugg-empty">Không tìm thấy nông sản phù hợp với từ khóa.</p>'}
         </div>
 
         <div class="sugg-header" style="margin-top: 14px;">
-          <span>💡 <strong>GỢI Ý MUA THEO NHU CẦU BỮA ĂN:</strong></span>
+          <span><strong>Chọn nhanh theo nhu cầu:</strong></span>
         </div>
         <div class="sugg-tags-cloud">
           ${[
-            { label: '🥗 Nấu canh thanh mát', query: 'Rau cải' },
-            { label: '🍅 Trộn salad tươi giòn', query: 'Cà chua' },
-            { label: '🍊 Trái cây vắt nước', query: 'Cam sành' },
-            { label: '🌾 Ăn kiêng Eat Clean', query: 'Gạo lứt' },
-            { label: '🍠 Điểm tâm ăn sáng', query: 'Khoai lang' },
-            { label: '🍯 Bồi bổ sức khỏe', query: 'Mật ong' },
-            { label: '🍲 Nấu lẩu & canh hầm', query: 'Nấm hương' },
-            { label: '🍈 Tráng miệng ngọt mát', query: 'Bưởi da xanh' }
+            { label: 'Rau nấu canh', query: 'cải thìa' },
+            { label: 'Rau trộn salad', query: 'cà chua' },
+            { label: 'Cam vắt nước', query: 'cam sành' },
+            { label: 'Gạo lứt ăn kiêng', query: 'gạo lứt' },
+            { label: 'Khoai bắp ăn sáng', query: 'khoai' },
+            { label: 'Mật ong rừng', query: 'mật ong' },
+            { label: 'Nấm khô nấu canh', query: 'nấm hương' },
+            { label: 'Bưởi tráng miệng', query: 'bưởi' }
           ].map(tag => `
             <button type="button" class="sugg-tag-btn" data-search-tag="${esc(tag.query)}">${esc(tag.label)}</button>
           `).join('')}
@@ -347,7 +347,7 @@ function basket() {
   b.innerHTML = `
     <section class="panel basket-panel" id="cart-section">
       <div class="basket-head">
-        <h2>🧺 Giỏ đi chợ của bạn</h2>
+        <h2>Giỏ hàng của bạn</h2>
         <span class="basket-count-tag">${cart.length} mặt hàng</span>
       </div>
       ${cart.length ? `
@@ -457,7 +457,7 @@ function openItem(id) {
       <div class="detail-gallery">
         <img src="${esc(p.image)}" alt="${esc(p.name)}">
         <div class="detail-tags">
-          <span class="tag-origin">📍 ${esc(p.origin || 'Nông trại Việt Nam')}</span>
+          <span class="tag-origin">${esc(p.origin || 'Nông sản Việt Nam')}</span>
           ${p.cert ? `<span class="tag-cert">✓ Chuẩn ${esc(p.cert)}</span>` : ''}
         </div>
       </div>
@@ -487,7 +487,7 @@ function openItem(id) {
 
         ${relatedCombos.length ? `
           <div class="detail-combo-hint">
-            <strong>💡 Gợi ý mua kèm:</strong>
+            <strong>Gợi ý mua kèm:</strong>
             <p>${esc(relatedCombos[0].title)} - <em>${esc(relatedCombos[0].note)}</em></p>
           </div>
         ` : ''}
@@ -803,19 +803,19 @@ function renderFeedbacks() {
     {
       name: "Chị Minh Anh (Quận 1, TP.HCM)",
       rating: "5",
-      message: "Rau cải thìa và cà chua bi giao tới rất tươi giòn, rau còn đọng sương như mới hái tại vườn. Nấu canh thịt bằm ngọt thanh tự nhiên, cả nhà mình ai cũng khen!",
+      message: "Rau cải thìa và cà chua bi giao đến còn rất tươi, bọc giấy cẩn thận không bị dập lá. Nấu canh ngọt tự nhiên.",
       date: "2026-11-20T08:30:00Z"
     },
     {
       name: "Anh Hoàng Nam (Quận 7, TP.HCM)",
       rating: "5",
-      message: "Cam sành Cái Bè mọng nước, vỏ mỏng rám ngọt đậm đà. Gạo lứt đỏ Điện Biên nấu dẻo bùi không bị khô ráp như nơi khác. Rất an tâm về nguồn gốc nông sản.",
+      message: "Cam sành vỏ mỏng, vắt được nhiều nước. Gạo lứt đỏ hạt đều, nấu dẻo và thơm, đóng túi hút chân không sạch sẽ.",
       date: "2026-11-18T14:15:00Z"
     },
     {
       name: "Cô Thanh Trúc (Bình Thạnh, TP.HCM)",
       rating: "5",
-      message: "Mật ong rừng Gia Lai chuẩn xịn, thơm nức mùi hoa rừng. Giao hàng 2 tiếng rất đúng giờ, đóng gói bằng túi giấy thân thiện môi trường.",
+      message: "Mật ong rừng Gia Lai chất lượng tốt, sánh đặc. Giao hàng trong buổi sáng đúng hẹn, đóng thùng carton chắc chắn.",
       date: "2026-11-15T09:40:00Z"
     }
   ];

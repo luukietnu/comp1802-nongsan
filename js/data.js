@@ -22,10 +22,10 @@ const CONFIG = {
       "origin": "Đà Lạt, Lâm Đồng",
       "cert": "VietGAP",
       "image": "images/product-01.jpg",
-      "badge": "Bán chạy nhất",
-      "description": "Cải thìa trồng thủy canh hồi lưu an toàn, lá xanh mướt, vị ngọt thanh giòn tươi, thu hái sáng sớm mỗi ngày.",
-      "specs": ["Gói 500g", "Xuất xứ Đà Lạt", "Chuẩn VietGAP", "Bảo quản ngăn mát 3-5 ngày"],
-      "detail": "Được thu hoạch lúc sáng sớm tại Hợp tác xã rau sạch Đà Lạt. Quy trình trồng khép kín không sử dụng thuốc BVTV hóa học. Thích hợp xào tỏi thơm lừng, nấu canh thịt bằm, ăn lẩu hoặc luộc chấm kho quẹt."
+      "badge": "VietGAP",
+      "description": "Cải thìa trồng thủy canh trong nhà màng, bẹ lá xanh mướt, giòn ngọt tự nhiên, thu hoạch mỗi sáng sớm.",
+      "specs": ["Gói 500g", "Xuất xứ: Đà Lạt", "Chuẩn VietGAP", "Bảo quản ngăn mát 3-5 ngày"],
+      "detail": "Thu hoạch tại hợp tác xã rau sạch Đà Lạt. Quy trình trồng thủy canh hồi lưu khép kín, không phun thuốc BVTV hóa học. Thích hợp xào tỏi, nấu canh thịt bằm, ăn lẩu hoặc luộc chấm kho quẹt."
     },
     {
       "id": 2,
@@ -36,10 +36,10 @@ const CONFIG = {
       "origin": "Đơn Dương, Lâm Đồng",
       "cert": "Hữu cơ PGS",
       "image": "images/product-02.jpg",
-      "badge": "Mới hái hôm nay",
-      "description": "Cà chua bi giống thuần chín đỏ mọng trên giàn, vị chua ngọt hài hòa, vỏ mỏng giòn rụm, giàu vitamin C.",
-      "specs": ["Hộp 500g", "Xuất xứ Đơn Dương", "Chuẩn Hữu cơ PGS", "Dùng ăn tươi hoặc làm salad"],
-      "detail": "Canh tác hữu cơ tự nhiên trong nhà màng công nghệ cao, tưới bằng nước ngầm tự nhiên. Quả ngọt thanh, giòn thơm, thích hợp ăn trực tiếp, làm salad trộn dầu giấm hạt điều hoặc ép sinh tố."
+      "badge": "Hữu cơ PGS",
+      "description": "Cà chua bi giống thuần chín đỏ tự nhiên trên giàn, vỏ mỏng, thịt quả dày giòn, vị chua ngọt nhẹ thanh.",
+      "specs": ["Hộp 500g", "Xuất xứ: Đơn Dương", "Chuẩn Hữu cơ PGS", "Dùng ăn tươi hoặc trộn salad"],
+      "detail": "Canh tác hữu cơ trong nhà màng, tưới nước ngầm tự nhiên. Quả giòn ngọt, vỏ mỏng, giàu vitamin C. Phù hợp ăn tươi, làm salad dầu giấm hạt điều, nấu sốt hoặc ép nước giải khát."
     },
     {
       "id": 3,
@@ -50,24 +50,24 @@ const CONFIG = {
       "origin": "Cái Bè, Tiền Giang",
       "cert": "GlobalGAP",
       "image": "images/product-03.jpg",
-      "badge": "Mọng nước",
-      "description": "Cam sành trứ danh Cái Bè tép vàng óng, nhiều nước ngọt đậm đà, chín cây tự nhiên không hóa chất bảo quản.",
-      "specs": ["Túi 1kg (4-5 quả)", "Xuất xứ Tiền Giang", "Chín cây tự nhiên", "Giàu Vitamin C"],
-      "detail": "Thu hoạch tại các nhà vườn liên kết vùng phù sa sông Tiền. Trái cam vỏ mỏng rám sành đặc trưng, vị ngọt thanh tự nhiên xen lẫn chút vị chua nhẹ giải nhiệt, cực kỳ tốt cho hệ miễn dịch."
+      "badge": "Bán chạy",
+      "description": "Cam sành vỏ mỏng rám sành đặc trưng vùng Cái Bè, tép vàng mọng nước, vị ngọt đậm pha chút chua thanh mát.",
+      "specs": ["Túi 1kg (4-5 quả)", "Xuất xứ: Tiền Giang", "Chín cây tự nhiên", "Giàu Vitamin C"],
+      "detail": "Thu hái tại các vườn liên kết ven sông Tiền. Trái già cây, chín mọng tự nhiên, không ngâm ủ chất bảo quản. Vắt được nhiều nước, thích hợp uống hàng ngày để tăng sức đề kháng."
     },
     {
       "id": 4,
       "name": "Gạo lứt đỏ Điện Biên giống thuần",
       "category": "Gạo & Ngũ cốc",
       "price": 48000,
-      "unit": "Túi hút chân không 1kg",
+      "unit": "Túi chân không 1kg",
       "origin": "Mường Thanh, Điện Biên",
       "cert": "OCOP 4 sao",
       "image": "images/product-04.jpg",
-      "badge": "Thực dưỡng Eat Clean",
-      "description": "Gạo lứt đỏ nương Điện Biên hạt thon dài mẩy đều, giàu chất xơ và vitamin B, cơm nấu dẻo mềm bùi thơm đậm đà.",
-      "specs": ["Túi chân không 1kg", "Xuất xứ Điện Biên", "Đặc sản OCOP 4 sao", "Phù hợp Eat Clean & ăn kiêng"],
-      "detail": "Gieo cấy trên thổ nhưỡng đất nương màu mỡ thung lũng Mường Thanh. Xay xát giữ nguyên 100% lớp cám gạo dinh dưỡng. Ngâm nước ấm 30-45 phút trước khi nấu để cơm đạt độ dẻo mềm thơm ngon nhất."
+      "badge": "OCOP 4 sao",
+      "description": "Gạo lứt đỏ nương Điện Biên hạt thon mẩy, giữ nguyên lớp cám dinh dưỡng, cơm nấu dẻo mềm bùi thơm.",
+      "specs": ["Túi chân không 1kg", "Xuất xứ: Điện Biên", "Đặc sản OCOP 4 sao", "Phù hợp chế độ ăn kiêng"],
+      "detail": "Trồng trên ruộng nương màu mỡ thung lũng Mường Thanh. Xay xát giữ nguyên 100% lớp cám giàu chất xơ và vitamin nhóm B. Ngâm nước ấm 30-40 phút trước khi nấu để cơm đạt độ mềm dẻo tốt nhất."
     },
     {
       "id": 5,
@@ -78,10 +78,10 @@ const CONFIG = {
       "origin": "Chư Păh, Gia Lai",
       "cert": "100% Tự nhiên",
       "image": "images/product-05.jpg",
-      "badge": "Đặc sản rừng",
-      "description": "Mật ong rừng đại ngàn Tây Nguyên sánh mịn màu cánh gián, hương thơm tự nhiên của trăm loài hoa rừng hoang dã.",
-      "specs": ["Chai 250ml", "Xuất xứ Gia Lai", "Mật ong tự nhiên", "Đậy kín sau khi sử dụng"],
-      "detail": "Được khai thác từ bọng ong tự nhiên vào mùa hoa rừng nở rộ ở cao nguyên Gia Lai. Mật sánh đặc, không pha đường, không qua xử lý công nghiệp làm mất enzyme quý. Dùng pha nước ấm chanh sả mỗi sớm hoặc nấu ăn."
+      "badge": "Nguyên chất",
+      "description": "Mật ong hoa rừng tự nhiên Gia Lai màu nâu cánh gián, chất mật sánh đặc, vị ngọt thanh dịu hương hoa rừng.",
+      "specs": ["Chai 250ml", "Xuất xứ: Gia Lai", "Mật ong tự nhiên", "Bảo quản nơi khô ráo"],
+      "detail": "Thu hoạch từ các cầu ong đặt tại bìa rừng Chư Păh vào mùa hoa dại nở rộ. Mật tự nhiên không pha đường, không qua xử lý nhiệt làm mất enzyme. Dùng pha chanh ấm buổi sáng hoặc nêm nếm món ăn."
     },
     {
       "id": 6,
@@ -92,10 +92,10 @@ const CONFIG = {
       "origin": "Lạc Dương, Lâm Đồng",
       "cert": "VietGAP",
       "image": "images/product-06.jpg",
-      "badge": "Dẻo ngọt tươm mật",
-      "description": "Khoai lang mật trồng đất đỏ bazan chân núi Langbiang, ruột vàng cam tươm mật khi nướng hoặc hấp, thơm dẻo béo bùi.",
-      "specs": ["Túi 1kg", "Xuất xứ Đà Lạt", "Ruột vàng tươm mật", "Bảo quản nơi thoáng mát"],
-      "detail": "Khoai được để héo tự nhiên vài ngày sau khi dỡ để tích tụ độ ngọt và chảy mật sánh óng khi chế biến. Ngon nhất khi nướng nồi chiên không dầu, hấp cách thủy ăn sáng hoặc nướng than hoa."
+      "badge": "VietGAP",
+      "description": "Khoai lang mật trồng vùng chân núi Langbiang, củ thuôn đều, ruột vàng cam dẻo ngọt, tươm mật khi nướng hoặc hấp.",
+      "specs": ["Túi 1kg", "Xuất xứ: Đà Lạt", "Ruột vàng cam", "Bảo quản nơi thoáng mát"],
+      "detail": "Khoai được để ráo tự nhiên vài ngày sau khi dỡ để tích tụ độ đường. Khi nướng nồi chiên không dầu (180°C trong 35 phút) hoặc hấp cách thủy, khoai mềm dẻo, ứa mật thơm bùi."
     },
     {
       "id": 7,
@@ -104,12 +104,12 @@ const CONFIG = {
       "price": 75000,
       "unit": "Quả 1.3 - 1.5kg",
       "origin": "Châu Thành, Bến Tre",
-      "cert": "VietGAP & OCOP",
+      "cert": "VietGAP",
       "image": "images/dish-02.jpg",
-      "badge": "Tép giòn mọng ngọt",
-      "description": "Bưởi da xanh vỏ mỏng tép hồng mọng nước, múi róc rách giòn ngọt thanh không hạt, thu hái trực tiếp từ vườn dừa Bến Tre.",
-      "specs": ["Quả 1.3 - 1.5kg", "Xuất xứ Bến Tre", "Múi róc giòn ngọt", "Không hạt hoặc ít hạt"],
-      "detail": "Trái bưởi vỏ xanh bóng, ruột hồng đào bắt mắt, tép bưởi bó chặt không nát, vị ngọt đậm đà không đắng hậu. Có thể để nơi thoáng mát từ 15-20 ngày mà vẫn giữ trọn hương vị tuyệt hảo."
+      "badge": "VietGAP",
+      "description": "Bưởi da xanh vỏ mỏng, tép hồng mọng nước, múi róc dễ bóc, vị ngọt đậm không the đắng, ít hạt.",
+      "specs": ["Quả 1.3 - 1.5kg", "Xuất xứ: Bến Tre", "Tép hồng mọng nước", "Bảo quản 15-20 ngày"],
+      "detail": "Thu hái tại các vườn chuyên canh bưởi Châu Thành, Bến Tre. Vỏ bóng xanh mỏng, ruột hồng đào, tép bưởi giòn mọng róc múi. Trái có thể bảo quản ở nhiệt độ phòng từ 15 đến 20 ngày."
     },
     {
       "id": 8,
@@ -120,10 +120,10 @@ const CONFIG = {
       "origin": "Tả Phìn, Sa Pa, Lào Cai",
       "cert": "Nông sản vùng cao",
       "image": "images/dish-01.jpg",
-      "badge": "Thơm nức núi rừng",
-      "description": "Nấm hương rừng Sa Pa cánh nấm dày cúp tròn, phơi sấy mộc giữ trọn hương thơm nồng nàn và vị ngọt tự nhiên của đại ngàn.",
-      "specs": ["Túi zip 200g", "Xuất xứ Sa Pa", "Hương thơm nồng nàn", "Dùng nấu canh, xào mộc"],
-      "detail": "Thu hái tự nhiên bởi đồng bào dân tộc thiểu số vùng cao Sa Pa. Cánh nấm nhỏ dày, chân nấm chắc nịch, giàu đạm thực vật và khoáng chất. Ngâm nở trong nước ấm 15 phút là sẵn sàng chế biến."
+      "badge": "Vùng cao Sa Pa",
+      "description": "Nấm hương khô Sa Pa cánh nấm dày cúp, phơi sấy tự nhiên, thơm đậm đà, dùng nấu canh, xào miến hoặc hầm xương.",
+      "specs": ["Túi zip 200g", "Xuất xứ: Sa Pa", "Cánh nấm dày tự nhiên", "Dùng nấu canh, xào, hầm"],
+      "detail": "Nấm hương vùng cao Sa Pa có cánh cúp tròn, chân nấm ngắn và chắc thịt. Ngâm nở trong nước ấm 15 phút trước khi nấu. Nước ngâm nấm có thể lắng cặn và dùng làm nước hầm canh rất ngọt."
     },
     {
       "id": 9,
@@ -134,10 +134,10 @@ const CONFIG = {
       "origin": "Hóc Môn, TP. Hồ Chí Minh",
       "cert": "VietGAP",
       "image": "images/dish-06.jpg",
-      "badge": "Hái sớm trong ngày",
-      "description": "Bắp nếp sáp hái sớm hạt căng bóng đều tăm tắp, vị dẻo ngọt tự nhiên, luộc ăn sáng hoặc xào bơ tỏi cực ngon.",
-      "specs": ["Túi 3 bắp", "Xuất xứ Hóc Môn", "Hạt dẻo ngọt bùi", "Thu hái trong ngày"],
-      "detail": "Được trồng trên đất phù sa sông Sài Gòn. Bắp thu hoạch khi râu bắp vừa chớm nâu, hạt mọng sữa dẻo quánh, giàu tinh bột kháng và chất xơ."
+      "badge": "Hái trong ngày",
+      "description": "Bắp nếp sáp thu hái sớm trong ngày, hạt căng bóng đều, dẻo mềm ngọt tự nhiên, luộc ăn sáng hoặc xào bơ tỏi.",
+      "specs": ["Túi 3 bắp", "Xuất xứ: Hóc Môn", "Hạt dẻo ngọt bùi", "Thu hái trong ngày"],
+      "detail": "Trồng trên bãi bồi phù sa Hóc Môn, thu hoạch khi râu bắp vừa chớm nâu. Hạt bắp ngậm sữa dẻo quánh, vỏ mỏng, giàu chất xơ và tinh bột tốt."
     },
     {
       "id": 10,
@@ -148,10 +148,10 @@ const CONFIG = {
       "origin": "Buôn Ma Thuột, Đắk Lắk",
       "cert": "Hữu cơ PGS",
       "image": "images/dish-07.jpg",
-      "badge": "Đặc ruột dẻo bùi",
-      "description": "Bí đỏ hồ lô ruột vàng ươm đặc ruột dẻo quánh, vị ngọt bùi tự nhiên, thích hợp nấu canh thịt, nấu chè hoặc làm sữa bí đỏ.",
-      "specs": ["Quả 1 - 1.2kg", "Xuất xứ Đắk Lắk", "Ruột vàng dẻo bùi", "Bảo quản lâu ở nhiệt độ phòng"],
-      "detail": "Canh tác trên sườn đồi đất đỏ Tây Nguyên. Quả thon hình hồ lô xinh xắn, vỏ mỏng ruột đặc, hàm lượng beta-carotene và vitamin A vượt trội."
+      "badge": "Hữu cơ PGS",
+      "description": "Bí đỏ hồ lô ruột vàng ươm, ruột đặc ít hạt, vị dẻo bùi tự nhiên, thích hợp nấu canh thịt, hầm xương hoặc làm sữa hạt.",
+      "specs": ["Quả 1 - 1.2kg", "Xuất xứ: Đắk Lắk", "Ruột vàng đặc dẻo", "Để được lâu nơi khô thoáng"],
+      "detail": "Trồng tự nhiên trên sườn đồi đất đỏ Đắk Lắk. Quả dáng hồ lô đều đẹp, vỏ mỏng dễ gọt, ruột vàng cam đậm giàu beta-carotene và vitamin A. Dễ bảo quản ở nhiệt độ phòng từ 3-4 tuần."
     },
     {
       "id": 11,
@@ -160,12 +160,12 @@ const CONFIG = {
       "price": 85000,
       "unit": "Hũ 250g",
       "origin": "Hồ Tịnh Tâm, Huế",
-      "cert": "Đặc sản Cung Đình",
+      "cert": "Đặc sản Huế",
       "image": "images/dish-04.jpg",
-      "badge": "Bổ tâm an thần",
-      "description": "Hạt sen hồ Tịnh Tâm nức tiếng dẻo bùi, thơm thanh tao, sấy mộc giữ nguyên dưỡng chất, bổ tâm an thần ngủ ngon.",
-      "specs": ["Hũ 250g", "Xuất xứ Thừa Thiên Huế", "Không chất bảo quản", "Dùng nấu chè, hầm gà"],
-      "detail": "Thu hoạch từ giống sen ngự truyền thống đất cố đô. Hạt sen tròn mẩy, khi nấu nhanh nhừ mà không bị nát, vị ngọt bùi béo ngậy khó quên."
+      "badge": "Đặc sản Huế",
+      "description": "Hạt sen sấy mộc, hạt tròn đều đã lấy tim đắng, khi nấu nhanh bở bùi, thích hợp nấu chè, hầm gà hoặc nấu xôi.",
+      "specs": ["Hũ 250g", "Xuất xứ: Thừa Thiên Huế", "Không chất bảo quản", "Dùng nấu chè, hầm gà"],
+      "detail": "Thu hoạch từ giống sen ngự truyền thống đất cố đô. Hạt sen sấy mộc không tẩm ướp phụ gia, khi nấu nhanh chín mềm mà không bị nát, vị bùi ngọt béo thanh."
     },
     {
       "id": 12,
@@ -174,68 +174,68 @@ const CONFIG = {
       "price": 38000,
       "unit": "Túi 500g",
       "origin": "Mai Châu, Hòa Bình",
-      "cert": "Nông sản sạch tự nhiên",
+      "cert": "Nông sản sạch",
       "image": "images/dish-08.jpg",
-      "badge": "Thanh nhiệt mát gan",
-      "description": "Đậu đen hạt nhỏ cắn ra ruột xanh ngắt, vỏ đen nhánh bóng mẩy, nấu chè hoặc rang hãm trà thanh lọc cơ thể cực tốt.",
-      "specs": ["Túi 500g", "Xuất xứ Hòa Bình", "Hạt nhỏ ruột xanh", "Dùng nấu chè, rang hãm trà"],
-      "detail": "Giống đậu đen bản địa vùng thung lũng Mai Châu. Hạt đậu đậm vị, hàm lượng đạm thực vật và chất chống oxy hóa cao, giải nhiệt mùa hè tuyệt vời."
+      "badge": "Giống thuần",
+      "description": "Đậu đen hạt nhỏ, lòng xanh ngắt, vỏ đen bóng mẩy, thích hợp nấu chè, hầm cháo hoặc rang hãm nước uống thanh nhiệt.",
+      "specs": ["Túi 500g", "Xuất xứ: Hòa Bình", "Hạt nhỏ ruột xanh", "Dùng nấu chè, rang hãm trà"],
+      "detail": "Giống đậu đen bản địa Mai Châu. Hạt đậu đậm vị, hàm lượng đạm thực vật và chất chống oxy hóa cao, thích hợp rang thơm hãm nước uống mát gan hoặc nấu chè giải nhiệt."
     }
   ],
   "buyingSuggestions": [
     {
       "id": "combo-1",
-      "title": "Gợi ý mua: Bộ rau củ tươi xanh cho bữa canh ngọt mát",
-      "tag": "Gợi ý mua nhiều nhất",
-      "reason": "Kết hợp hoàn hảo giữa rau cải thìa giòn ngọt và cà chua bi mọng nước, vừa đủ cho 2 bữa cơm thanh mát của gia đình 3-4 người.",
+      "title": "Combo rau củ nấu canh gia đình",
+      "tag": "Tiết kiệm 10%",
+      "reason": "Bao gồm cải thìa tươi Đà Lạt và cà chua bi Đơn Dương, đủ dùng cho 2-3 bữa ăn gia đình.",
       "productIds": [1, 2],
       "image": "images/product-01.jpg",
-      "note": "Rau cải thìa nấu canh thịt bằm, cà chua bi ăn tươi hoặc làm salad dầu giấm."
+      "note": "Cải thìa nấu canh thịt bằm hoặc xào tỏi; cà chua bi dùng ăn sống hoặc làm salad."
     },
     {
       "id": "combo-2",
-      "title": "Gợi ý mua: Trái cây miệt vườn giải nhiệt & tăng đề kháng",
-      "tag": "Trái cây giàu vitamin C",
-      "reason": "Cam sành Cái Bè nhiều nước ngọt đậm đà pha mật ong mỗi sớm, cùng Bưởi da xanh Bến Tre tép hồng ngọt thanh tráng miệng sau bữa ăn.",
+      "title": "Combo trái cây bổ sung vitamin",
+      "tag": "Trái cây tươi",
+      "reason": "Kết hợp cam sành Cái Bè vắt nước mỗi ngày và bưởi da xanh Bến Tre tráng miệng sau bữa ăn.",
       "productIds": [3, 7],
       "image": "images/product-03.jpg",
-      "note": "Cam sành vắt nước uống hàng ngày, bưởi da xanh múi róc để được lâu đến 20 ngày."
+      "note": "Cam sành nhiều nước vị đậm; bưởi múi róc để được lâu ở nhiệt độ phòng."
     },
     {
       "id": "combo-3",
-      "title": "Gợi ý mua: Bộ đôi thực dưỡng gạo lứt & đậu đen xanh lòng",
-      "tag": "Eat Clean & Giữ dáng",
-      "reason": "Lựa chọn lý tưởng cho người ăn kiêng, tiểu đường hoặc lối sống lành mạnh. Cơm dẻo bùi thơm lừng cùng nước đậu đen rang thanh lọc gan.",
+      "title": "Combo gạo lứt & đậu đen xanh lòng",
+      "tag": "Ngũ cốc sạch",
+      "reason": "Lựa chọn tiện lợi cho chế độ ăn lành mạnh: cơm gạo lứt dẻo mềm và đậu đen rang hãm nước.",
       "productIds": [4, 12],
       "image": "images/product-04.jpg",
-      "note": "Gạo lứt ngâm nước ấm 30 phút trước khi nấu, đậu đen rang thơm hãm nước uống cả ngày."
+      "note": "Gạo lứt ngâm nước ấm trước khi nấu; đậu đen rang thơm hãm uống thanh nhiệt."
     },
     {
       "id": "combo-4",
-      "title": "Gợi ý mua: Đặc sản rừng bồi bổ sức khỏe gia đình",
-      "tag": "Bồi bổ sức khỏe & Quà biếu",
-      "reason": "Mật ong hoa rừng nguyên chất Gia Lai sánh mịn kết hợp Nấm hương khô Sa Pa cánh dày thơm nức mũi, chuẩn vị ẩm thực truyền thống.",
+      "title": "Combo nấm hương Sa Pa & mật ong rừng",
+      "tag": "Đặc sản vùng cao",
+      "reason": "Mật ong hoa rừng nguyên chất Gia Lai pha nước ấm và nấm hương khô Sa Pa nấu canh, hầm xương.",
       "productIds": [5, 8],
       "image": "images/product-05.jpg",
-      "note": "Mật ong pha chanh ấm buổi sáng, nấm hương dùng nấu canh gà, hầm xương hoặc xào miến."
+      "note": "Mật ong bảo quản nơi thoáng mát; nấm hương ngâm nước ấm 15 phút trước khi chế biến."
     },
     {
       "id": "combo-5",
-      "title": "Gợi ý mua: Khoai mật Langbiang & Bắp nếp sáp ăn sáng",
-      "tag": "Điểm tâm & Ăn xế bổ dưỡng",
-      "reason": "Khoai mật nướng ứa mật sánh dẻo thơm lừng cùng Bắp nếp sáp hái sớm dẻo mềm mọng sữa, bữa sáng nhanh gọn giàu năng lượng sạch.",
+      "title": "Combo khoai mật & bắp nếp ăn sáng",
+      "tag": "Bữa sáng nhanh gọn",
+      "reason": "Khoai lang mật nướng dẻo ngọt và bắp nếp sáp luộc, chuẩn bị bữa sáng tiện lợi cho cả nhà.",
       "productIds": [6, 9],
       "image": "images/product-06.jpg",
-      "note": "Khoai nướng nồi chiên không dầu 180°C 35 phút, bắp luộc nước dừa thơm lừng."
+      "note": "Khoai nướng nồi chiên không dầu 180°C 35 phút; bắp luộc chín mềm trong 20 phút."
     },
     {
       "id": "combo-6",
-      "title": "Gợi ý mua: Canh hầm dưỡng nhan Bí đỏ hồ lô & Hạt sen Huế",
-      "tag": "An thần & Ngủ ngon",
-      "reason": "Bí đỏ hồ lô ruột vàng dẻo bùi nấu cùng Hạt sen tươi hồ Tịnh Tâm thơm bở, giúp an thần, ngủ sâu giấc và bồi bổ trí não.",
+      "title": "Combo bí đỏ hồ lô & hạt sen sấy",
+      "tag": "Nấu canh & Chè",
+      "reason": "Bí đỏ hồ lô dẻo bùi nấu cùng hạt sen tươi sấy mộc, dùng nấu canh hầm sườn hoặc nấu chè hạt sen.",
       "productIds": [10, 11],
       "image": "images/dish-07.jpg",
-      "note": "Nấu canh sườn bí đỏ hạt sen hoặc nấu chè thanh nhiệt không đường cho cả nhà."
+      "note": "Bí đỏ gọt vỏ cắt miếng vừa ăn; hạt sen rửa sạch cho vào hầm cùng sườn hoặc nấu chè."
     }
   ]
 };
