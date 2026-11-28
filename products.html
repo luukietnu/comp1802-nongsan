@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Danh mục nông sản sạch địa phương: rau củ quả hữu cơ, trái cây miệt vườn, gạo nương Tây Bắc, mật ong rừng nguyên chất.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Sản phẩm · VƯỜN SỚM</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/identity.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="shop organic page-products" style="--accent:#2e6027;--paper:#fff">
+  <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <header>
+    <div class="market-notice">VƯỜN SỚM · NÔNG SẢN SẠCH TỪ NHÀ VƯỜN ĐỊA PHƯƠNG · GIAO TƯƠI HÁI SỚM TRONG 2 GIỜ</div>
+    <div class="nav">
+      <a class="brand" href="index.html">VƯỜN SỚM<small>NÔNG SẢN SẠCH ĐỊA PHƯƠNG</small></a>
+      <div class="market-search">
+        <form class="header-search" action="products.html" method="get">
+          <input type="search" name="q" aria-label="Tìm nông sản hoặc món ngon" placeholder="Tìm rau củ, trái cây, gạo sạch hoặc gợi ý món ăn…">
+          <button type="submit">Tìm</button>
+        </form>
+      </div>
+      <div class="market-account">
+        <a href="login.html">Tài khoản</a>
+        <a href="products.html#basket" class="cart-link-btn cart-link-text">Giỏ đi chợ <span class="badge-count cart-count-badge">0</span> →</a>
+      </div>
+    </div>
+    <nav class="market-menu" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html" aria-current="page">Sản phẩm</a>
+      <a href="about.html">Câu chuyện nhà vườn</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="feedback.html">Đánh giá & Góp ý</a>
+      <a href="manage.html">Quản lý nông sản</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="catalog-heading">
+      <div>
+        <span class="eyebrow">DANH MỤC NÔNG SẢN ĐỊA PHƯƠNG</span>
+        <h1>Gian hàng Vườn Sớm</h1>
+      </div>
+      <p>Kiểm tra quy cách đóng gói, xuất xứ nhà vườn, chứng nhận và phương pháp canh tác trước khi đặt mua.</p>
+    </div>
+
+    <div class="catalog-layout">
+      <!-- Bộ lọc bên cạnh -->
+      <aside class="catalog-aside">
+        <strong>CHỌN THEO DANH MỤC</strong>
+        <a href="products.html">Tất cả nông sản</a>
+        <a href="products.html?category=Rau+củ+hữu+cơ">Rau củ hữu cơ</a>
+        <a href="products.html?category=Trái+cây+miệt+vườn">Trái cây miệt vườn</a>
+        <a href="products.html?category=Gạo+%26+Ngũ+cốc">Gạo & Ngũ cốc</a>
+        <a href="products.html?category=Đặc+sản+địa+phương">Đặc sản địa phương</a>
+        <p>100% nông sản được ký kết trực tiếp với nhà vườn địa phương. Miễn phí giao hàng cho hóa đơn từ 200.000đ.</p>
+      </aside>
+
+      <!-- Vùng sản phẩm và thanh công cụ -->
+      <section>
+        <div id="catalog-area">
+          <div class="toolbar">
+            <input id="search" type="search" aria-label="Tìm theo tên, xuất xứ hoặc món ăn" placeholder="Tìm theo tên nông sản, địa phương (Đà Lạt, Bến Tre...) hoặc món ăn...">
+            <select id="filter" aria-label="Lọc theo danh mục">
+              <option value="">Tất cả danh mục</option>
+              <option value="Rau củ hữu cơ">Rau củ hữu cơ</option>
+              <option value="Trái cây miệt vườn">Trái cây miệt vườn</option>
+              <option value="Gạo & Ngũ cốc">Gạo & Ngũ cốc</option>
+              <option value="Đặc sản địa phương">Đặc sản địa phương</option>
+            </select>
+            <select id="sort" aria-label="Sắp xếp giá">
+              <option value="default">Thứ tự mặc định</option>
+              <option value="asc">Giá: Thấp đến Cao</option>
+              <option value="desc">Giá: Cao đến Thấp</option>
+            </select>
+          </div>
+          <p id="result-count" class="muted"></p>
+          <div id="catalog" class="grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Khối Gợi Ý Mua Món Gì / Combo Nông Sản Tươi Khuyên Dùng -->
+    <div class="sectionhead" style="margin-top: 55px;">
+      <div>
+        <span class="eyebrow" style="color: var(--warm); font-weight: bold;">GỢI Ý MUA SẮM</span>
+        <h2 style="margin-top: 5px;">Hôm nay nên mua món gì? Gợi ý combo tươi ngon cho bạn</h2>
+      </div>
+    </div>
+    <div id="buying-suggestions-catalog" class="suggestions-grid"></div>
+
+    <!-- Giỏ hàng và form đặt hàng -->
+    <div id="basket"></div>
+
+    <!-- Modal xem chi tiết sản phẩm -->
+    <dialog id="detail" aria-label="Chi tiết nông sản">
+      <button id="close-detail" aria-label="Đóng cửa sổ">✕</button>
+      <div id="detail-body"></div>
+    </dialog>
+
+    <p id="status" class="message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <div>
+      <span><strong>VƯỜN SỚM</strong> · Hệ thống phân phối nông sản sạch địa phương từ vườn đến bàn ăn gia đình</span>
+      <span>
+        <a href="contact.html">Liên hệ</a> · 
+        <a href="feedback.html">Đánh giá</a> · 
+        <a href="about.html">Về chúng tôi</a> · 
+        <a href="change-password.html">Đổi mật khẩu</a> · 
+        <a href="manage.html">Quản lý nông sản</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

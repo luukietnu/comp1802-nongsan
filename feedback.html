@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đánh giá và góp ý về độ tươi ngon của nông sản và dịch vụ giao hàng tại Vườn Sớm.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Đánh giá & Góp ý · VƯỜN SỚM</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/identity.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="shop organic page-feedback" style="--accent:#2e6027;--paper:#fff">
+  <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <header>
+    <div class="market-notice">VƯỜN SỚM · NÔNG SẢN SẠCH TỪ NHÀ VƯỜN ĐỊA PHƯƠNG · GIAO TƯƠI HÁI SỚM TRONG 2 GIỜ</div>
+    <div class="nav">
+      <a class="brand" href="index.html">VƯỜN SỚM<small>NÔNG SẢN SẠCH ĐỊA PHƯƠNG</small></a>
+      <div class="market-search">
+        <form class="header-search" action="products.html" method="get">
+          <input type="search" name="q" aria-label="Tìm nông sản" placeholder="Tìm rau củ, trái cây, gạo sạch, xuất xứ…">
+          <button type="submit">Tìm</button>
+        </form>
+      </div>
+      <div class="market-account">
+        <a href="login.html">Tài khoản</a>
+        <a href="products.html#basket" class="cart-link-btn cart-link-text">Giỏ đi chợ <span class="badge-count cart-count-badge">0</span> →</a>
+      </div>
+    </div>
+    <nav class="market-menu" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html">Sản phẩm</a>
+      <a href="about.html">Câu chuyện nhà vườn</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="feedback.html" aria-current="page">Đánh giá & Góp ý</a>
+      <a href="manage.html">Quản lý nông sản</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="narrow">
+      <span class="eyebrow">Ý KIẾN KHÁCH HÀNG</span>
+      <h1>Đánh giá chất lượng nông sản</h1>
+      <p>Cảm nhận của bạn về độ tươi giòn của rau củ quả, quy cách đóng gói và tốc độ giao hàng là động lực lớn nhất để các nhà vườn tiếp tục hoàn thiện.</p>
+
+      <form data-form="feedback" class="panel">
+        <label>Họ và tên của bạn *
+          <input name="name" type="text" placeholder="Ví dụ: Chị Lan (Bình Thạnh)" required>
+        </label>
+        <label>Mức độ hài lòng *
+          <select name="rating">
+            <option value="5">★★★★★ — 5 sao: Rất tươi ngon & hài lòng</option>
+            <option value="4">★★★★☆ — 4 sao: Nông sản tươi, phục vụ tốt</option>
+            <option value="3">★★★☆☆ — 3 sao: Chất lượng bình thường</option>
+            <option value="2">★★☆☆☆ — 2 sao: Cần cải thiện đóng gói</option>
+            <option value="1">★☆☆☆☆ — 1 sao: Chưa hài lòng</option>
+          </select>
+        </label>
+        <label>Nội dung nhận xét & góp ý *
+          <textarea name="message" required minlength="10" placeholder="Chia sẻ cảm nhận về vị ngọt của rau quả, độ dẻo của gạo, hoặc thời gian nhận hàng..."></textarea>
+        </label>
+        <button type="submit">Gửi đánh giá của bạn</button>
+      </form>
+    </div>
+
+    <!-- Danh sách đánh giá thực tế từ khách hàng -->
+    <div id="feedback-list" style="margin-top: 40px;"></div>
+
+    <p id="status" class="message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <div>
+      <span><strong>VƯỜN SỚM</strong> · Hệ thống phân phối nông sản sạch địa phương từ vườn đến bàn ăn gia đình</span>
+      <span>
+        <a href="contact.html">Liên hệ</a> · 
+        <a href="feedback.html">Đánh giá</a> · 
+        <a href="about.html">Về chúng tôi</a> · 
+        <a href="change-password.html">Đổi mật khẩu</a> · 
+        <a href="manage.html">Quản lý nông sản</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
