@@ -9,6 +9,12 @@
 }
 
 :root {
+  --font-body: 1rem;
+  --font-small: .875rem;
+  --font-caption: .8125rem;
+  --font-button: .9375rem;
+  --font-product-title: 1.125rem;
+  --font-price: 1.375rem;
   --accent: #2e6027;
   --accent-dark: #22471d;
   --accent-light: #eaf3e7;
@@ -37,7 +43,7 @@ body {
   background: var(--accent);
   color: #f7faf4;
   padding: 8px 24px;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 500;
   text-align: center;
   letter-spacing: 0.5px;
@@ -67,7 +73,7 @@ body {
 .brand small {
   display: block;
   font-family: 'Segoe UI', Arial, sans-serif;
-  font-size: 9px;
+  font-size: var(--font-caption);
   font-weight: 600;
   letter-spacing: 2.5px;
   color: var(--muted);
@@ -92,7 +98,7 @@ body {
   border-bottom-left-radius: var(--radius);
   border: 1px solid var(--line);
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: var(--font-button);
   background: #fbfdf9;
 }
 
@@ -103,7 +109,7 @@ body {
   color: #fff;
   border: 1px solid var(--accent);
   padding: 10px 20px;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   cursor: pointer;
 }
@@ -116,7 +122,7 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 13px;
+  font-size: var(--font-button);
 }
 
 .market-account a {
@@ -149,7 +155,7 @@ body {
 .cart-count-badge, .badge-count {
   background: var(--warm);
   color: #fff;
-  font-size: 11px;
+  font-size: var(--font-caption);
   padding: 2px 7px;
   border-radius: 12px;
   font-weight: 700;
@@ -187,13 +193,13 @@ body {
   padding-bottom: 8px;
   margin-bottom: 10px;
   border-bottom: 1px solid #e5ede0;
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--accent-dark);
 }
 
 .sugg-hint {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--font-caption);
 }
 
 .sugg-items-list {
@@ -231,13 +237,13 @@ body {
 
 .sugg-item-info strong {
   display: block;
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--ink);
   line-height: 1.35;
 }
 
 .sugg-item-info small {
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--muted);
 }
 
@@ -252,7 +258,7 @@ body {
   border: none;
   border-radius: 4px;
   padding: 6px 12px;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -275,7 +281,7 @@ body {
   border: 1px solid #d8e2d4;
   border-radius: 16px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--ink);
   cursor: pointer;
   transition: all 0.15s;
@@ -288,7 +294,7 @@ body {
 }
 
 .sugg-empty {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   padding: 10px 0;
   margin: 0;
@@ -316,7 +322,7 @@ body {
 }
 
 .sugg-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
   box-shadow: 0 8px 24px rgba(46, 96, 39, 0.12);
   border-color: #b3c9ac;
 }
@@ -335,7 +341,7 @@ body {
 }
 
 .sugg-card:hover .sugg-card-thumb img {
-  transform: scale(1.05);
+  transform: scale(1.015);
 }
 
 .sugg-badge {
@@ -344,11 +350,11 @@ body {
   left: 12px;
   background: rgba(184, 98, 27, 0.92);
   color: #fff;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 20px;
-  backdrop-filter: blur(4px);
+
 }
 
 .sugg-card-body {
@@ -360,14 +366,14 @@ body {
 
 .sugg-card-title {
   font-family: "Noto Serif", Georgia, serif;
-  font-size: 17px;
+  font-size: 1.1875rem;
   margin: 0 0 8px;
   color: #172e14;
   line-height: 1.35;
 }
 
 .sugg-card-reason {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 14px;
@@ -385,7 +391,7 @@ body {
 }
 
 .sugg-prods-list strong {
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--accent-dark);
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -414,13 +420,13 @@ body {
 
 .sugg-prod-info span {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 600;
   color: var(--ink);
 }
 
 .sugg-prod-info small {
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--muted);
 }
 
@@ -434,7 +440,7 @@ body {
   border: 1px solid #c2d8be;
   border-radius: 4px;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 700;
   cursor: pointer;
 }
@@ -456,7 +462,7 @@ body {
 
 .sugg-total-box small {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--muted);
 }
 
@@ -471,7 +477,7 @@ body {
   border: none;
   border-radius: var(--radius);
   padding: 9px 14px;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
@@ -486,7 +492,7 @@ body {
   border: 1px solid #ebd9b5;
   border-radius: var(--radius);
   padding: 12px 14px;
-  font-size: 12px;
+  font-size: var(--font-small);
   color: #63471c;
   line-height: 1.5;
   margin-bottom: 14px;
@@ -509,11 +515,12 @@ body {
 }
 
 .market-menu a {
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
   padding: 4px 6px;
+  border-bottom: 2px solid transparent;
   transition: color 0.15s ease;
 }
 
@@ -523,7 +530,8 @@ body {
 
 .market-menu a[aria-current="page"] {
   color: var(--accent);
-  border-bottom: 2px solid var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
 }
 
 /* Layout chính */
@@ -562,7 +570,7 @@ main {
   color: var(--accent);
   font-weight: 700;
   letter-spacing: 1.5px;
-  font-size: 11px;
+  font-size: var(--font-caption);
 }
 
 .market-banner h1 {
@@ -575,7 +583,7 @@ main {
 }
 
 .market-banner p {
-  font-size: 14px;
+  font-size: var(--font-button);
   color: var(--muted);
   margin-bottom: 24px;
   line-height: 1.55;
@@ -587,7 +595,7 @@ main {
   color: #fff;
   border: none;
   padding: 12px 24px;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   border-radius: var(--radius);
   text-decoration: none;
@@ -621,7 +629,7 @@ main {
 .market-basket-note .eyebrow {
   color: #946927;
   font-weight: 700;
-  font-size: 11px;
+  font-size: var(--font-caption);
 }
 
 .market-basket-note h2 {
@@ -633,14 +641,14 @@ main {
 }
 
 .market-basket-note p {
-  font-size: 13px;
+  font-size: var(--font-button);
   color: #6d6657;
   line-height: 1.6;
   margin-bottom: 20px;
 }
 
 .market-basket-note a {
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   color: #946927;
   text-decoration: none;
@@ -692,14 +700,14 @@ main {
 }
 
 .commit-info h3 {
-  font-size: 14px;
+  font-size: var(--font-button);
   margin: 0 0 4px;
   color: var(--accent-dark);
   font-weight: 700;
 }
 
 .commit-info p {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   margin: 0;
   line-height: 1.45;
@@ -719,7 +727,7 @@ main {
   border-radius: var(--radius);
   padding: 16px 20px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--font-button);
   font-weight: 700;
   color: var(--accent-dark);
   transition: all 0.2s;
@@ -734,7 +742,7 @@ main {
 
 .market-aisles small {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 400;
   color: var(--muted);
   margin-top: 4px;
@@ -759,7 +767,7 @@ main {
 }
 
 .sectionhead a {
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
@@ -788,7 +796,7 @@ main {
 }
 
 .item:hover {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(46, 96, 39, 0.12);
   border-color: #b7cbaf;
 }
@@ -808,7 +816,7 @@ main {
 }
 
 .item:hover .item-thumb img {
-  transform: scale(1.05);
+  transform: scale(1.015);
 }
 
 .badge-origin {
@@ -817,11 +825,11 @@ main {
   left: 10px;
   background: rgba(30, 65, 26, 0.88);
   color: #fff;
-  font-size: 10px;
+  font-size: var(--font-caption);
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
-  backdrop-filter: blur(4px);
+
   letter-spacing: 0.3px;
 }
 
@@ -829,9 +837,11 @@ main {
   position: absolute;
   top: 10px;
   right: 10px;
+  top: auto;
+  bottom: 10px;
   background: rgba(184, 98, 27, 0.92);
   color: #fff;
-  font-size: 10px;
+  font-size: var(--font-caption);
   font-weight: 700;
   padding: 3px 7px;
   border-radius: 4px;
@@ -845,7 +855,7 @@ main {
 }
 
 .item-meta {
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -855,7 +865,7 @@ main {
 }
 
 .item-title {
-  font-size: 15px;
+  font-size: var(--font-product-title);
   font-weight: 700;
   margin: 0 0 8px;
   line-height: 1.35;
@@ -864,7 +874,7 @@ main {
 }
 
 .item-desc {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 14px;
@@ -881,7 +891,7 @@ main {
 }
 
 .item .price {
-  font-size: 18px;
+  font-size: var(--font-price);
   font-weight: 700;
   color: var(--accent);
 }
@@ -893,7 +903,7 @@ main {
 
 .btn-detail {
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 600;
   border: 1px solid var(--line);
   background: #fbfdf9;
@@ -908,7 +918,7 @@ main {
 
 .btn-add {
   padding: 6px 12px;
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 600;
   border: 1px solid var(--accent);
   background: var(--accent);
@@ -943,7 +953,7 @@ main {
 }
 
 .market-tips p {
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--muted);
   line-height: 1.6;
   margin-bottom: 16px;
@@ -953,7 +963,7 @@ main {
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
-  font-size: 13px;
+  font-size: var(--font-button);
 }
 
 .market-tips .text-link:hover {
@@ -975,7 +985,7 @@ main {
 }
 
 .catalog-heading p {
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--muted);
 }
 
@@ -995,7 +1005,7 @@ main {
 
 .catalog-aside strong {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--accent-dark);
@@ -1006,7 +1016,7 @@ main {
 .catalog-aside a {
   display: block;
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
@@ -1021,7 +1031,7 @@ main {
 }
 
 .catalog-aside p {
-  font-size: 11px;
+  font-size: var(--font-caption);
   color: var(--muted);
   line-height: 1.5;
   margin-top: 20px;
@@ -1039,14 +1049,14 @@ main {
 
 .toolbar input, .toolbar select {
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: var(--font-button);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
 }
 
 #result-count {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -1086,7 +1096,7 @@ main {
   color: var(--accent);
   padding: 4px 10px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 700;
 }
 
@@ -1115,12 +1125,12 @@ main {
 
 .basket-info strong {
   display: block;
-  font-size: 14px;
+  font-size: var(--font-button);
   color: var(--ink);
 }
 
 .basket-info small {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
 }
 
@@ -1138,7 +1148,7 @@ main {
   border: none;
   width: 32px;
   height: 32px;
-  font-size: 14px;
+  font-size: var(--font-button);
   font-weight: bold;
   cursor: pointer;
   color: var(--accent-dark);
@@ -1151,12 +1161,12 @@ main {
 .qty-num {
   width: 36px;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
 }
 
 .basket-price strong {
-  font-size: 15px;
+  font-size: var(--font-body);
   color: var(--accent);
 }
 
@@ -1184,7 +1194,7 @@ main {
 .sum-line {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--font-button);
   margin-bottom: 8px;
 }
 
@@ -1228,14 +1238,14 @@ main {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 600;
   margin-bottom: 14px;
 }
 
 .checkout-form input, .checkout-form textarea, .checkout-form select {
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: var(--font-button);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -1248,7 +1258,7 @@ main {
   color: #fff;
   border: none;
   padding: 14px;
-  font-size: 15px;
+  font-size: var(--font-body);
   font-weight: 700;
   border-radius: var(--radius);
   cursor: pointer;
@@ -1290,7 +1300,7 @@ main {
 
 .order-summary-box p {
   margin: 6px 0;
-  font-size: 13px;
+  font-size: var(--font-button);
 }
 
 /* Modal Chi tiết sản phẩm (Dialog) */
@@ -1301,7 +1311,7 @@ dialog#detail {
   max-width: 820px;
   width: 90%;
   padding: 0;
-  overflow: hidden;
+  overflow: auto;
 }
 
 dialog#detail::backdrop {
@@ -1323,7 +1333,7 @@ dialog#detail::backdrop {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--font-button);
 }
 
 .detail-container {
@@ -1355,7 +1365,7 @@ dialog#detail::backdrop {
 .tag-origin, .tag-cert {
   background: rgba(255, 255, 255, 0.95);
   color: var(--accent-dark);
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 4px;
@@ -1370,7 +1380,7 @@ dialog#detail::backdrop {
 
 .detail-content .eyebrow {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--font-caption);
   font-weight: 700;
 }
 
@@ -1389,13 +1399,13 @@ dialog#detail::backdrop {
 }
 
 .detail-price small {
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--muted);
   font-weight: normal;
 }
 
 .detail-desc {
-  font-size: 13px;
+  font-size: var(--font-button);
   line-height: 1.6;
   color: var(--muted);
   margin-bottom: 15px;
@@ -1410,7 +1420,7 @@ dialog#detail::backdrop {
 }
 
 .detail-highlights h4, .detail-extra h4 {
-  font-size: 12px;
+  font-size: var(--font-small);
   margin: 0 0 8px;
   color: var(--accent-dark);
   text-transform: uppercase;
@@ -1420,13 +1430,13 @@ dialog#detail::backdrop {
 .detail-highlights ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: var(--font-small);
   line-height: 1.6;
   color: var(--ink);
 }
 
 .detail-extra p {
-  font-size: 12px;
+  font-size: var(--font-small);
   color: var(--muted);
   line-height: 1.55;
   margin-bottom: 15px;
@@ -1471,7 +1481,7 @@ dialog#detail::backdrop {
   color: #fff;
   border: none;
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: var(--font-button);
   font-weight: 700;
   border-radius: var(--radius);
   cursor: pointer;
@@ -1501,7 +1511,7 @@ dialog#detail::backdrop {
 }
 
 .review-msg {
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--ink);
   line-height: 1.55;
   margin-bottom: 15px;
@@ -1515,58 +1525,7 @@ dialog#detail::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
-}
-
-/* Quản lý sản phẩm & Đơn hàng tại Manage */
-.manage-table-wrapper {
-  overflow-x: auto;
-  margin-bottom: 40px;
-}
-
-.manage-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: 13px;
-}
-
-.manage-table th, .manage-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.manage-table th {
-  background: #f4f7ee;
-  color: var(--accent-dark);
-  font-weight: 700;
-}
-
-.manage-thumb {
-  width: 50px;
-  height: 50px;
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-.btn-del {
-  color: #ba2828 !important;
-  border-color: #f1cccc !important;
-  padding: 5px 10px;
-  font-size: 11px;
-}
-
-.btn-del:hover {
-  background: #fdf2f2 !important;
-}
-
-.manage-orders-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  font-size: var(--font-small);
 }
 
 .order-item-card {
@@ -1574,7 +1533,7 @@ dialog#detail::backdrop {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 18px;
-  font-size: 13px;
+  font-size: var(--font-button);
 }
 
 .order-head {
@@ -1590,13 +1549,13 @@ dialog#detail::backdrop {
   padding: 8px 12px;
   border-radius: 4px;
   margin: 10px 0;
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .order-foot-total {
   text-align: right;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--font-button);
   color: var(--accent);
 }
 
@@ -1618,7 +1577,7 @@ footer {
   background: #f6f9f3;
   border-top: 1px solid var(--line);
   padding: 35px 32px;
-  font-size: 13px;
+  font-size: var(--font-button);
   color: var(--muted);
 }
 
@@ -1653,7 +1612,7 @@ footer a:hover {
   border-radius: var(--radius);
   box-shadow: 0 6px 20px rgba(0,0,0,0.2);
   z-index: 999;
-  font-size: 13px;
+  font-size: var(--font-button);
   display: none;
 }
 
@@ -1697,9 +1656,6 @@ footer a:hover {
     min-height: 250px;
     height: 250px;
   }
-  .manage-orders-grid {
-    grid-template-columns: 1fr;
-  }
   .reviews-grid {
     grid-template-columns: 1fr;
   }
@@ -1719,7 +1675,7 @@ footer a:hover {
     max-width: 100%;
   }
   .market-account {
-    font-size: 12px;
+    font-size: var(--font-small);
     gap: 10px;
   }
   .market-menu {
@@ -1727,7 +1683,7 @@ footer a:hover {
     gap: 14px;
     justify-content: flex-start;
     overflow-x: auto;
-    white-space: nowrap;
+    white-space: normal;
   }
   main {
     padding: 20px 16px 50px;
@@ -1747,14 +1703,14 @@ footer a:hover {
     padding: 10px;
   }
   .item-title {
-    font-size: 13px;
+    font-size: 1.0625rem;
     min-height: 34px;
   }
   .item-desc {
-    display: none;
+    font-size: var(--font-small);
   }
   .item .price {
-    font-size: 15px;
+    font-size: 1.25rem;
   }
   .market-commitments {
     grid-template-columns: 1fr;
@@ -1770,10 +1726,10 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
   .basket-row {
-    grid-template-columns: 50px 1fr 30px;
-    grid-template-areas: 
+    grid-template-columns: 50px minmax(0,1fr) auto;
+    grid-template-areas:
       "img info remove"
-      "img qty price";
+      "qty qty price";
     gap: 10px;
   }
   .basket-img { grid-area: img; }
@@ -1784,4 +1740,61 @@ footer a:hover {
   .form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Content sizing and layouts shared by the account and suggestion flows. */
+input, select, textarea { font-size: 1rem; }
+button, .button { min-height: 44px; }
+button:disabled { opacity: .65; cursor: wait; }
+.nav > *, .catalog-layout > *, .sugg-prod-info, .sugg-item-info { min-width: 0; }
+.market-account { flex-wrap: wrap; }
+.market-account a { overflow-wrap: anywhere; }
+.item-foot, .item-actions, .sugg-card-foot, .detail-buy-row, .order-head { flex-wrap: wrap; gap: 10px; }
+.item-foot .item-actions { margin-left: auto; }
+.item .item-title { font-size: var(--font-product-title); }
+.item .item-meta { font-size: var(--font-caption); letter-spacing: 0; }
+.item .item-desc { font-size: var(--font-button); }
+.item .btn-detail, .item .btn-add { font-size: var(--font-small); }
+.combo-images { display: flex; }
+.combo-images img { width: 50%; min-width: 0; }
+.suggestion-page { max-width: 760px; }
+.suggestion-page h1 { font-size: clamp(2rem,4vw,3rem); line-height: 1.2; }
+.order-item-card { margin-bottom: 20px; overflow-wrap: anywhere; font-size: 1rem; }
+.sugg-item-row { flex-wrap: wrap; }
+.sugg-item-info { flex-basis: 100px; }
+.sugg-item-info a { color: var(--accent); }
+.sugg-prod-item { flex-wrap: wrap; }
+.sugg-prod-info { flex-basis: 100px; }
+.sugg-header { flex-wrap: wrap; gap: 6px; }
+.market-search { min-width: 200px; }
+.item, .sugg-card { overflow-wrap: anywhere; }
+.qty-picker { flex-shrink: 0; }
+.qty-picker button, .qty-picker input { min-height: 44px; }
+.qty-picker button { color: var(--accent); padding: 4px 8px; }
+.detail-gallery img { margin: 0; height: 100%; }
+.contact-row { flex-wrap: wrap; }
+#status { max-width: calc(100vw - 32px); }
+@media (max-width: 950px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) {
+  .market-search { flex-basis: 100%; }
+  .market-account { width: 100%; justify-content: space-between; font-size: .9375rem; }
+  .market-menu a { font-size: .9375rem; white-space: normal; }
+  .sectionhead { flex-wrap: wrap; }
+  .basket-price { grid-column: 3; }
+  .sum-line { gap: 12px; flex-wrap: wrap; }
+  .detail-content { padding: 22px; }
+  .detail-gallery img { height: 240px; }
+  .market-aisles { grid-template-columns: 1fr; }
+  .toolbar { grid-template-columns: minmax(0,1fr); }
+  .toolbar input { grid-column: auto; }
+}
+@media (max-width: 480px) {
+  .grid, .page-products #catalog { grid-template-columns: minmax(0,1fr); }
+  .item .item-title { font-size: 1.0625rem; }
+  .item .item-desc { font-size: .9375rem; }
+  .item-thumb { height: 210px; }
+  .basket-panel { padding: 14px; }
+  .basket-row { grid-template-columns: 44px minmax(0,1fr) auto; }
+  .sugg-card-title { font-size: 1.125rem; }
+  .search-suggestions-dropdown { padding: 10px; }
 }

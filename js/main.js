@@ -4,26 +4,6 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key = n => 'comp1802:' + CONFIG.slug + ':' + n;
-
-function read(n, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key(n))) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function save(n, v) {
-  try {
-    localStorage.setItem(key(n), JSON.stringify(v));
-    return true;
-  } catch {
-    say('Không thể lưu dữ liệu: bộ nhớ đầy hoặc bị chặn.');
-    return false;
-  }
-}
-
 function say(s) {
   const st = $('#status');
   if (st) {
@@ -37,19 +17,14 @@ function say(s) {
 
 const money = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
 
-// Cập nhật bộ sản phẩm & gợi ý mua hàng phiên bản mới nhất
-(() => {
-  const v = localStorage.getItem(key('data-version'));
-  if (v !== 'vi-v4') {
-    localStorage.setItem(key('items'), JSON.stringify(CONFIG.items));
-    localStorage.setItem(key('data-version'), 'vi-v4');
-  }
-})();
-
-let items = read('items', CONFIG.items);
-let cart = read('cart', []);
+const items = CONFIG.items;
+let cart = [];
+try { Store.migrate(); cart = Store.cart(); } catch { say('Không thể chuyển đổi hoặc đọc bộ nhớ. Dữ liệu cũ được giữ lại; hãy cho phép lưu trữ và tải lại trang.'); }
 const suggestions = CONFIG.buyingSuggestions || [];
-
+const normalizeSearch = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+const matchesSearch = (p, q) => normalizeSearch([p.name, p.origin, p.category, p.description].join(' ')).includes(normalizeSearch(q));
+const suggestionLink = q => 'suggest.html?' + new URLSearchParams({q});
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) { e.target.dataset.fallback = 'true'; e.target.src = 'images/placeholder.svg'; } }, true);
 // Cập nhật số lượng giỏ hàng trên thanh header
 function updateCartBadge() {
   const totalQty = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
@@ -57,9 +32,7 @@ function updateCartBadge() {
     el.textContent = totalQty;
     el.style.display = totalQty > 0 ? 'inline-flex' : 'none';
   });
-  $$('.cart-link-text').forEach(el => {
-    el.innerHTML = `Giỏ đi chợ <span class="badge-count">${totalQty}</span> →`;
-  });
+  $$('.badge-count').forEach(el => { el.textContent = totalQty; });
 }
 
 // Tạo thẻ hiển thị danh sách sản phẩm nông sản
@@ -67,7 +40,7 @@ function cards(list, target) {
   const el = $(target);
   if (!el) return;
   if (!list.length) {
-    el.innerHTML = '<p class="empty">Chưa có nông sản phù hợp với tìm kiếm của bạn. Hãy thử từ khóa khác hoặc lọc theo danh mục.</p>';
+    el.innerHTML = `<div class="empty"><p>Chưa có nông sản phù hợp với tìm kiếm của bạn.</p><a class="button" href="${esc(suggestionLink($('#search')?.value || ''))}">Đề xuất nông sản này</a></div>`;
     return;
   }
   el.innerHTML = list.map((p, i) => `
@@ -103,14 +76,14 @@ function renderBuyingSuggestions(list, target) {
 
     return `
       <article class="sugg-card">
-        <div class="sugg-card-thumb">
-          <img src="${esc(sugg.image)}" alt="${esc(sugg.title)}" loading="lazy">
+        <div class="sugg-card-thumb combo-images">
+          ${prods.map(p => `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`).join('')}
           <span class="sugg-badge">${esc(sugg.tag)}</span>
         </div>
         <div class="sugg-card-body">
           <h3 class="sugg-card-title">${esc(sugg.title)}</h3>
           <p class="sugg-card-reason">${esc(sugg.reason)}</p>
-          
+
           <div class="sugg-prods-list">
             <strong>Các món nông sản gợi ý trong gói:</strong>
             ${prods.map(p => `
@@ -151,11 +124,7 @@ function catalog() {
   const sortVal = $('#sort')?.value || 'default';
 
   let list = items.filter(p => {
-    const matchSearch = !searchVal || 
-      p.name.toLowerCase().includes(searchVal) || 
-      (p.origin && p.origin.toLowerCase().includes(searchVal)) || 
-      (p.category && p.category.toLowerCase().includes(searchVal)) ||
-      (p.description && p.description.toLowerCase().includes(searchVal));
+    const matchSearch = matchesSearch(p, searchVal);
     const matchCat = !catVal || p.category === catVal;
     return matchSearch && matchCat;
   });
@@ -185,7 +154,7 @@ if ($('#catalog')) {
 // ==========================================
 function initSearchSuggestions() {
   const searchForms = $$('.header-search, .toolbar');
-  
+
   searchForms.forEach(container => {
     const input = container.querySelector('input[type="search"]');
     if (!input) return;
@@ -202,10 +171,10 @@ function initSearchSuggestions() {
 
     const renderDropdownContent = (keyword = '') => {
       const q = keyword.trim().toLowerCase();
-      
+
       // Các món nông sản gợi ý mua nhiều nhất hôm nay
-      const recommendedItems = q 
-        ? items.filter(p => p.name.toLowerCase().includes(q) || (p.origin && p.origin.toLowerCase().includes(q)) || p.category.toLowerCase().includes(q))
+      const recommendedItems = q
+        ? items.filter(p => matchesSearch(p, q))
         : [
             items.find(p => p.id === 1), // Cải thìa Đà Lạt
             items.find(p => p.id === 2), // Cà chua bi Đơn Dương
@@ -226,12 +195,12 @@ function initSearchSuggestions() {
             <div class="sugg-item-row" data-search-item="${p.id}">
               <img src="${esc(p.image)}" alt="${esc(p.name)}" class="sugg-item-thumb">
               <div class="sugg-item-info">
-                <strong>${esc(p.name)}</strong>
+                <a href="products.html?item=${p.id}" data-open="${p.id}"><strong>${esc(p.name)}</strong></a>
                 <small>${esc(p.origin || '')} · <span class="sugg-price">${money(p.price)} / ${esc(p.unit)}</span></small>
               </div>
               <button type="button" class="btn-sugg-buy" data-add="${p.id}" title="Thêm vào giỏ">+ Mua ngay</button>
             </div>
-          `).join('') : '<p class="sugg-empty">Không tìm thấy nông sản phù hợp với từ khóa.</p>'}
+          `).join('') : `<p class="sugg-empty">Không tìm thấy nông sản phù hợp.</p><a href="${esc(suggestionLink(keyword))}">Đề xuất nông sản này</a>`}
         </div>
 
         <div class="sugg-header" style="margin-top: 14px;">
@@ -254,6 +223,8 @@ function initSearchSuggestions() {
       `;
     };
 
+    container.addEventListener('keydown', e => { if (e.key === 'Escape') { dropdown.style.display = 'none'; input.focus(); } });
+    container.addEventListener('focusout', () => setTimeout(() => { if (!container.contains(document.activeElement)) dropdown.style.display = 'none'; }, 0));
     // Khi người dùng bấm vào ô search
     input.addEventListener('focus', () => {
       renderDropdownContent(input.value);
@@ -274,6 +245,7 @@ function initSearchSuggestions() {
         input.value = tagBtn.dataset.searchTag;
         dropdown.style.display = 'none';
         if (location.pathname.endsWith('products.html')) {
+          if ($('#search')) $('#search').value = tagBtn.dataset.searchTag;
           catalog();
         } else {
           location.href = 'products.html?q=' + encodeURIComponent(tagBtn.dataset.searchTag);
@@ -283,7 +255,7 @@ function initSearchSuggestions() {
 
       // Bấm vào hàng sản phẩm để xem chi tiết
       const rowItem = e.target.closest('[data-search-item]');
-      if (rowItem && !e.target.closest('[data-add]')) {
+      if (rowItem && !e.target.closest('[data-add], [data-open]')) {
         openItem(rowItem.dataset.searchItem);
         dropdown.style.display = 'none';
       }
@@ -299,50 +271,25 @@ function initSearchSuggestions() {
 }
 initSearchSuggestions();
 
-// Thêm vào giỏ hàng
+function changeCart(transform, message) {
+  try { cart = Store.setCart(transform(Store.cart())); updateCartBadge(); basket(); if (message) say(message); return true; }
+  catch { say('Không thể lưu giỏ hàng. Dữ liệu đã lưu vẫn được giữ lại.'); return false; }
+}
 function add(id, qty = 1) {
-  const numId = Number(id);
-  const prod = items.find(x => x.id === numId);
-  if (!prod) return;
-  let entry = cart.find(x => x.id === numId);
-  if (entry) {
-    entry.qty += qty;
-  } else {
-    cart.push({ id: numId, qty: qty });
-  }
-  save('cart', cart);
-  updateCartBadge();
-  basket();
-  say(`Đã thêm "${prod.name}" (${qty}) vào giỏ đi chợ.`);
+  id = Number(id);
+  if (!items.some(p=>p.id===id) || !Number.isInteger(qty) || qty<1 || qty>50) { say('Số lượng phải là số nguyên từ 1 đến 50.'); return; }
+  changeCart(current => [...current, {id,qty}], 'Đã lưu sản phẩm vào giỏ (tối đa 50 mỗi loại).');
 }
-
-// Thêm trọn bộ combo vào giỏ hàng
-function addCombo(productIdsStr) {
-  const ids = productIdsStr.split(',').map(Number);
-  let count = 0;
-  ids.forEach(id => {
-    const prod = items.find(p => p.id === id);
-    if (prod) {
-      let entry = cart.find(x => x.id === id);
-      if (entry) entry.qty++;
-      else cart.push({ id, qty: 1 });
-      count++;
-    }
-  });
-  save('cart', cart);
-  updateCartBadge();
-  basket();
-  say(`Đã thêm trọn bộ ${count} món nông sản vào giỏ đi chợ.`);
+function addCombo(ids) {
+  changeCart(current => [...current, ...[...new Set(ids.split(',').map(Number))].map(id=>({id,qty:1}))], 'Đã lưu combo vào giỏ đi chợ.');
 }
-
 // Giao diện giỏ hàng và Đặt hàng
 function basket() {
   const b = $('#basket');
   if (!b || CONFIG.kind !== 'shop') return;
 
-  const subtotal = cart.reduce((s, x) => s + (items.find(p => p.id === x.id)?.price || 0) * x.qty, 0);
-  const shipping = subtotal >= 200000 || subtotal === 0 ? 0 : 25000;
-  const grandTotal = subtotal + shipping;
+  const {subtotal, shipping, total:grandTotal} = Store.totals(cart);
+  const user = Store.user();
 
   b.innerHTML = `
     <section class="panel basket-panel" id="cart-section">
@@ -384,7 +331,7 @@ function basket() {
           </div>
           <div class="sum-line">
             <span>Phí giao hàng:</span>
-            <span>${shipping === 0 ? '<strong class="free-ship">Miễn phí (Đơn trên 200k)</strong>' : money(shipping)}</span>
+            <span>${shipping === 0 ? '<strong class="free-ship">Miễn phí (Đơn từ 200.000 ₫)</strong>' : money(shipping)}</span>
           </div>
           <div class="sum-line grand-total">
             <span>Tổng thanh toán:</span>
@@ -392,13 +339,12 @@ function basket() {
           </div>
         </div>
 
-        <div class="checkout-box">
+        ${user ? `<div class="checkout-box">
           <h3>Thông tin giao hàng tận nhà</h3>
-          <p class="notice">Nông sản sạch được đóng gói cẩn thận và giao tận nơi trong ngày.</p>
           <form data-form="checkout" class="checkout-form">
             <div class="form-grid">
               <label>Họ và tên người nhận *
-                <input name="name" type="text" placeholder="Ví dụ: Nguyễn Văn An" required>
+                <input name="name" type="text" value="${esc(user?.name || '')}" maxlength="100" placeholder="Ví dụ: Nguyễn Văn An" required>
               </label>
               <label>Số điện thoại liên hệ *
                 <input name="phone" type="tel" pattern="[0-9]{10,11}" placeholder="Ví dụ: 0912345678" required>
@@ -418,16 +364,16 @@ function basket() {
               <label>Hình thức thanh toán
                 <select name="payment">
                   <option value="COD">Thanh toán khi nhận hàng (COD)</option>
-                  <option value="Chuyển khoản QR">Chuyển khoản qua mã QR Ngân hàng</option>
+                  <option value="Chuyển khoản QR">Chuyển khoản QR</option>
                 </select>
               </label>
             </div>
             <label>Ghi chú cho nhà vườn (tùy chọn)
               <input name="note" type="text" placeholder="Ví dụ: Trái chín vừa, rau chọn lá non...">
             </label>
-            <button type="submit" class="button btn-submit-order">Hoàn tất đặt đơn hàng nông sản</button>
+            <button type="submit" class="button btn-submit-order">Lưu đơn hàng</button>
           </form>
-        </div>
+        </div>` : `<a class="button" href="login.html?returnTo=products.html%23basket">Đăng nhập để đặt hàng</a>`}
       ` : `
         <div class="basket-empty">
           <p>Giỏ đi chợ của bạn đang trống.</p>
@@ -447,7 +393,7 @@ function openItem(id) {
   if (!p) return;
   const detailEl = $('#detail');
   const bodyEl = $('#detail-body');
-  if (!detailEl || !bodyEl) return;
+  if (!detailEl || !bodyEl) { location.href = 'products.html?item=' + p.id; return; }
 
   // Tìm các combo gợi ý có chứa sản phẩm này
   const relatedCombos = suggestions.filter(s => (s.productIds || []).includes(p.id));
@@ -465,7 +411,7 @@ function openItem(id) {
         <span class="eyebrow">${esc(p.category)}</span>
         <h2>${esc(p.name)}</h2>
         <p class="detail-price">${money(p.price)} <small>/ ${esc(p.unit || 'Quy cách chuẩn')}</small></p>
-        
+
         <p class="detail-desc">${esc(p.description)}</p>
 
         <div class="detail-highlights">
@@ -511,7 +457,7 @@ function openItem(id) {
   });
   $('#modal-qty-plus')?.addEventListener('click', () => {
     const input = $('#modal-qty');
-    if (input) input.value = Number(input.value) + 1;
+    if (input) input.value = Math.min(50, (Number(input.value) || 1) + 1);
   });
 
   detailEl.showModal();
@@ -524,11 +470,8 @@ document.addEventListener('click', e => {
 
   // Mở chi tiết nông sản
   if (b.dataset.open) {
-    if (!$('#detail')) {
-      location.href = 'products.html?item=' + b.dataset.open;
-    } else {
-      openItem(b.dataset.open);
-    }
+    e.preventDefault();
+    openItem(b.dataset.open);
   }
 
   // Thêm nhanh 1 sản phẩm vào giỏ
@@ -543,42 +486,13 @@ document.addEventListener('click', e => {
 
   // Thêm từ modal chi tiết
   if (b.dataset.addModal) {
-    const qty = Number($('#modal-qty')?.value) || 1;
+    const qty = Number($('#modal-qty')?.value);
     add(b.dataset.addModal, qty);
     $('#detail')?.close();
   }
 
-  // Tăng giảm số lượng giỏ hàng
-  if (b.dataset.qty) {
-    const x = cart.find(x => x.id === Number(b.dataset.qty));
-    if (x) {
-      x.qty += Number(b.dataset.delta);
-      cart = cart.filter(x => x.qty > 0);
-      save('cart', cart);
-      updateCartBadge();
-      basket();
-    }
-  }
-
-  // Xóa khỏi giỏ hàng
-  if (b.dataset.remove) {
-    cart = cart.filter(x => x.id !== Number(b.dataset.remove));
-    save('cart', cart);
-    updateCartBadge();
-    basket();
-    say('Đã xóa mặt hàng khỏi giỏ.');
-  }
-
-  // Xóa sản phẩm ở trang quản lý
-  if (b.dataset.deleteProduct) {
-    const id = Number(b.dataset.deleteProduct);
-    if (confirm('Bạn có chắc chắn muốn xóa mặt hàng nông sản này không?')) {
-      items = items.filter(x => x.id !== id);
-      save('items', items);
-      renderManageProducts();
-      say('Đã xóa mặt hàng.');
-    }
-  }
+  if (b.dataset.qty) changeCart(current => current.map(x=>x.id===Number(b.dataset.qty) ? {...x, qty:Math.min(50,x.qty+Number(b.dataset.delta))} : x));
+  if (b.dataset.remove) changeCart(current => current.filter(x=>x.id!==Number(b.dataset.remove)), 'Đã xóa mặt hàng khỏi giỏ.');
 });
 
 // Đóng modal chi tiết
@@ -589,210 +503,6 @@ if ($('#detail')) {
   const itemId = Number(new URLSearchParams(location.search).get('item'));
   if (itemId) openItem(itemId);
 }
-
-// Xử lý Tài khoản & Phiên đăng nhập
-async function digest(password, salt) {
-  const bytes = new TextEncoder().encode(salt + password);
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
-    .map(x => x.toString(16).padStart(2, '0')).join('');
-}
-
-function renderAccount() {
-  const accEl = $('#account');
-  const user = read('session', null);
-  
-  // Cập nhật góc header nếu có
-  const headerAcc = $('.market-account a[href="login.html"]');
-  if (headerAcc) {
-    headerAcc.textContent = user ? `Chào, ${user.name.split(' ')[0]}` : 'Tài khoản';
-  }
-
-  if (!accEl) return;
-  accEl.innerHTML = user ? `
-    <div class="user-profile-badge">
-      <p>Xin chào, <strong>${esc(user.name)}</strong> (${esc(user.email)})</p>
-      <p class="muted">Thành viên thân thiết của Vườn Sớm</p>
-      <div class="actions">
-        <a href="change-password.html" class="button secondary">Đổi mật khẩu</a>
-        <button type="button" id="logout" class="secondary">Đăng xuất</button>
-      </div>
-    </div>
-  ` : '<p class="muted">Bạn chưa đăng nhập tài khoản.</p>';
-
-  $('#logout')?.addEventListener('click', () => {
-    save('session', null);
-    renderAccount();
-    say('Bạn đã đăng xuất.');
-  });
-}
-renderAccount();
-
-// Xử lý các Form Submit
-document.addEventListener('submit', async e => {
-  const f = e.target;
-  if (!f.dataset.form) return;
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(f));
-  const type = f.dataset.form;
-
-  try {
-    // Tài khoản
-    if (['register', 'login', 'password'].includes(type)) {
-      if (!crypto.subtle) throw Error('Hãy mở website qua Live Server hoặc localhost để sử dụng tính năng bảo mật tài khoản.');
-      let users = read('users', []);
-      const email = (data.email || '').trim().toLowerCase();
-
-      if (type === 'register') {
-        if (data.password !== data.confirm) throw Error('Mật khẩu xác nhận không khớp.');
-        if (users.some(x => x.email === email)) throw Error('Email này đã được đăng ký. Vui lòng chọn đăng nhập.');
-        const salt = crypto.randomUUID();
-        users.push({ name: data.name.trim(), email, salt, hash: await digest(data.password, salt) });
-        if (!save('users', users)) return;
-        save('session', { email, name: data.name.trim() });
-        renderAccount();
-        say('Đăng ký tài khoản thành công! Đã tự động đăng nhập.');
-        f.reset();
-      }
-
-      if (type === 'login') {
-        const u = users.find(x => x.email === email);
-        if (!u || u.hash !== await digest(data.password, u.salt)) throw Error('Email hoặc mật khẩu chưa chính xác.');
-        if (!save('session', { email: u.email, name: u.name })) return;
-        renderAccount();
-        say(`Đăng nhập thành công! Chào mừng ${u.name} trở lại Vườn Sớm.`);
-        f.reset();
-      }
-
-      if (type === 'password') {
-        const session = read('session', null);
-        if (!session) throw Error('Vui lòng đăng nhập trước khi đổi mật khẩu.');
-        const u = users.find(x => x.email === session.email);
-        if (!u || u.hash !== await digest(data.old, u.salt)) throw Error('Mật khẩu hiện tại không đúng.');
-        if (data.password !== data.confirm) throw Error('Mật khẩu mới xác nhận không khớp.');
-        u.salt = crypto.randomUUID();
-        u.hash = await digest(data.password, u.salt);
-        if (!save('users', users)) return;
-        say('Đã đổi mật khẩu thành công.');
-        f.reset();
-      }
-    }
-
-    // Liên hệ & Góp ý
-    else if (type === 'contact') {
-      const contacts = read('contact', []);
-      contacts.push({ ...data, date: new Date().toISOString() });
-      if (!save('contact', contacts)) return;
-      say('Cảm ơn bạn! Lời nhắn của bạn đã được ghi nhận. Nhà vườn sẽ liên hệ lại sớm nhất.');
-      f.reset();
-    }
-
-    else if (type === 'feedback') {
-      const feedbacks = read('feedback', []);
-      feedbacks.unshift({ ...data, date: new Date().toISOString() });
-      if (!save('feedback', feedbacks)) return;
-      say('Cảm ơn bạn đã gửi đánh giá quý báu về chất lượng nông sản Vườn Sớm!');
-      f.reset();
-      renderFeedbacks();
-    }
-
-    // Quản lý: Thêm sản phẩm mới
-    else if (type === 'manage') {
-      const file = f.elements.image.files[0];
-      if (!file) throw Error('Vui lòng chọn hình ảnh cho nông sản.');
-      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2097152) {
-        throw Error('Vui lòng chọn ảnh JPG, PNG hoặc WebP dung lượng dưới 2 MB.');
-      }
-
-      const image = await new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-
-      const next = [
-        ...items,
-        {
-          id: Date.now(),
-          name: data.name.trim(),
-          price: Number(data.price),
-          unit: data.unit ? data.unit.trim() : 'Quy cách chuẩn',
-          origin: data.origin ? data.origin.trim() : 'Đà Lạt, Lâm Đồng',
-          cert: data.cert ? data.cert.trim() : 'VietGAP',
-          category: data.category,
-          description: data.description.trim(),
-          specs: [data.unit, data.origin, data.cert].filter(Boolean),
-          detail: data.detail ? data.detail.trim() : 'Nông sản địa phương canh tác tự nhiên, an toàn cho sức khỏe gia đình.',
-          image
-        }
-      ];
-
-      if (!save('items', next)) return;
-      items = next;
-      say('Đã thêm sản phẩm nông sản mới thành công! Mở trang Sản phẩm để kiểm tra.');
-      f.reset();
-      renderManageProducts();
-    }
-
-    // Đặt hàng (Checkout)
-    else if (type === 'checkout') {
-      if (!cart.length) throw Error('Giỏ hàng của bạn đang trống.');
-      const subtotal = cart.reduce((s, x) => s + (items.find(p => p.id === x.id)?.price || 0) * x.qty, 0);
-      const shipping = subtotal >= 200000 || subtotal === 0 ? 0 : 25000;
-      const total = subtotal + shipping;
-      const orderCode = 'VS' + Date.now().toString().slice(-6);
-
-      const orderData = {
-        code: orderCode,
-        ...data,
-        cart: [...cart],
-        itemsDetail: cart.map(x => ({
-          name: items.find(p => p.id === x.id)?.name || 'Nông sản',
-          qty: x.qty,
-          price: items.find(p => p.id === x.id)?.price || 0
-        })),
-        subtotal,
-        shipping,
-        total,
-        date: new Date().toISOString()
-      };
-
-      const orders = read('orders', []);
-      orders.unshift(orderData);
-      if (!save('orders', orders)) return;
-
-      cart = [];
-      save('cart', []);
-      updateCartBadge();
-      basket();
-
-      // Hiển thị thông báo đặt hàng thành công
-      const cartSec = $('#cart-section');
-      if (cartSec) {
-        cartSec.innerHTML = `
-          <div class="order-success-card">
-            <div class="success-icon">✓</div>
-            <h2>Đặt đơn hàng nông sản thành công!</h2>
-            <p>Mã đơn hàng của bạn: <strong>#${orderCode}</strong></p>
-            <div class="order-summary-box">
-              <p><strong>Người nhận:</strong> ${esc(orderData.name)} - ${esc(orderData.phone)}</p>
-              <p><strong>Địa chỉ nhận:</strong> ${esc(orderData.address)}</p>
-              <p><strong>Khung giờ giao:</strong> ${esc(orderData.timeslot)}</p>
-              <p><strong>Phương thức:</strong> ${esc(orderData.payment)}</p>
-              <p><strong>Tổng thanh toán:</strong> <span class="total-amount">${money(total)}</span></p>
-            </div>
-            <p class="notice">Nhà vườn sẽ liên hệ xác nhận và giao hàng đúng hẹn. Cảm ơn bạn đã ủng hộ nông sản địa phương!</p>
-            <a href="products.html" class="button">Tiếp tục đi chợ</a>
-          </div>
-        `;
-      }
-      say(`Đặt hàng thành công! Mã đơn: #${orderCode}`);
-    }
-
-  } catch (err) {
-    say(err.message || 'Không thể xử lý yêu cầu. Vui lòng kiểm tra lại thông tin.');
-  }
-});
 
 // Hiển thị danh sách đánh giá tại trang Feedback
 function renderFeedbacks() {
@@ -820,15 +530,15 @@ function renderFeedbacks() {
     }
   ];
 
-  const stored = read('feedback', []);
+  const stored = Store.array('feedback').filter(f=>f && typeof f.message==='string');
   const allFeedbacks = [...stored, ...defaultFeedbacks];
 
   container.innerHTML = `
-    <h2>Đánh giá từ khách hàng đã mua nông sản</h2>
+    <h2>Đánh giá & Góp ý</h2>
     <div class="reviews-grid">
       ${allFeedbacks.map(f => `
         <div class="review-card">
-          <div class="review-stars">${'★'.repeat(Number(f.rating) || 5)}${'☆'.repeat(5 - (Number(f.rating) || 5))}</div>
+          <div class="review-stars">${'★'.repeat(Math.max(1, Math.min(5, Math.trunc(Number(f.rating)) || 5)))}${'☆'.repeat(5 - (Math.max(1, Math.min(5, Math.trunc(Number(f.rating)) || 5))))}</div>
           <p class="review-msg">"${esc(f.message)}"</p>
           <div class="review-meta">
             <strong>${esc(f.name)}</strong>
@@ -841,70 +551,161 @@ function renderFeedbacks() {
 }
 renderFeedbacks();
 
-// Quản lý sản phẩm & đơn hàng tại trang Manage
-function renderManageProducts() {
-  const container = $('#manage-products-list');
-  if (!container) return;
-  container.innerHTML = `
-    <h2>Danh sách nông sản đang bày bán (${items.length} mặt hàng)</h2>
-    <div class="manage-table-wrapper">
-      <table class="manage-table">
-        <thead>
-          <tr>
-            <th>Hình ảnh</th>
-            <th>Tên nông sản</th>
-            <th>Danh mục</th>
-            <th>Xuất xứ</th>
-            <th>Giá bán</th>
-            <th>Hành động</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${items.map(p => `
-            <tr>
-              <td><img src="${esc(p.image)}" alt="${esc(p.name)}" class="manage-thumb"></td>
-              <td><strong>${esc(p.name)}</strong><br><small>${esc(p.unit || '')}</small></td>
-              <td>${esc(p.category)}</td>
-              <td>${esc(p.origin || '')}</td>
-              <td><strong>${money(p.price)}</strong></td>
-              <td>
-                <button type="button" class="secondary btn-del" data-delete-product="${p.id}">Xóa</button>
-              </td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  // Render danh sách đơn hàng đã nhận
-  const ordersContainer = $('#manage-orders-list');
-  if (ordersContainer) {
-    const orders = read('orders', []);
-    ordersContainer.innerHTML = `
-      <h2>Đơn hàng đã tiếp nhận (${orders.length} đơn)</h2>
-      ${orders.length ? `
-        <div class="manage-orders-grid">
-          ${orders.map(o => `
-            <div class="order-item-card">
-              <div class="order-head">
-                <strong>Đơn #${esc(o.code || 'VS')}</strong>
-                <span class="muted">${new Date(o.date).toLocaleString('vi-VN')}</span>
-              </div>
-              <p><strong>Khách hàng:</strong> ${esc(o.name)} - ${esc(o.phone)}</p>
-              <p><strong>Địa chỉ:</strong> ${esc(o.address)}</p>
-              <p><strong>Giao hàng:</strong> ${esc(o.timeslot || 'Tiêu chuẩn')} · ${esc(o.payment || 'COD')}</p>
-              <div class="order-items-mini">
-                ${(o.itemsDetail || []).map(it => `
-                  <div>${esc(it.name)} x ${it.qty} = ${money(it.price * it.qty)}</div>
-                `).join('')}
-              </div>
-              <p class="order-foot-total"><strong>Tổng tiền: ${money(o.total || 0)}</strong></p>
-            </div>
-          `).join('')}
-        </div>
-      ` : '<p class="muted">Chưa có đơn hàng nào được đặt.</p>'}
-    `;
+// Account UI and private history are always derived from a registered user.
+function renderAccount() {
+  const u = Store.user();
+  $$('[data-account-link]').forEach(a => { a.href = u ? 'account.html' : 'login.html'; a.textContent = u ? `Chào, ${u.name}` : 'Tài khoản'; });
+  const path = location.pathname.split('/').pop();
+  if (['account.html','change-password.html'].includes(path) && !u) {
+    $('#main').hidden = true;
+    location.replace('login.html?returnTo=' + encodeURIComponent(path === 'account.html' ? path : 'account.html'));
+    return;
   }
+  if (['login.html','register.html'].includes(path) && u) {
+    $('#main').hidden = true;
+    location.replace(Store.returnTo(new URLSearchParams(location.search).get('returnTo')));
+    return;
+  }
+  const el = $('#account');
+  if (el) el.innerHTML = u ? `<div class="user-profile-badge"><p>Họ tên: <strong>${esc(u.name)}</strong></p><p>Email: ${esc(u.email)}</p><div class="actions"><a class="button secondary" href="change-password.html">Đổi mật khẩu</a><button type="button" id="logout">Đăng xuất</button></div></div>` : '';
+  $('#logout')?.addEventListener('click', () => {
+    try { Store.logout(); cart = Store.cart(); updateCartBadge(); basket(); renderAccount(); renderOrderHistory(); }
+    catch { say('Không thể đăng xuất vì bộ nhớ đang bị chặn.'); }
+  });
+  renderOrderHistory();
 }
-renderManageProducts();
+function renderOrderHistory() {
+  const el = $('#order-history');
+  if (!el) return;
+  const u = Store.user();
+  const orders = u ? Store.array('orders').filter(o => o && o.userId === u.id) : [];
+  el.innerHTML = '<h2>Lịch sử đơn hàng</h2>' + (orders.length ? orders.map(o=>`<article class="order-item-card"><div class="order-head"><strong>Đơn #${esc(o.code)}</strong><time>${esc(new Date(o.date).toLocaleString('vi-VN'))}</time></div><p>Trạng thái: Đã lưu</p><p>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.address)}</p><ul>${(Array.isArray(o.itemsDetail) ? o.itemsDetail : []).filter(Boolean).map(x=>`<li>${esc(x.name)}: ${esc(x.qty)} × ${money(x.price)} = ${money(x.qty*x.price)}</li>`).join('')}</ul><p>Tiền sản phẩm: ${money(o.subtotal)} · Phí vận chuyển: ${money(o.shipping)}</p><p><strong>Tổng: ${money(o.total)}</strong></p><p>${esc(o.timeslot)} · ${esc(o.payment)}</p></article>`).join('') : '<p>Bạn chưa có đơn hàng nào.</p>');
+}
+renderAccount();
+
+const suggestionForm = $('[data-form="suggestion"]');
+if (suggestionForm) {
+  suggestionForm.elements.category.innerHTML = '<option value="">Chọn danh mục</option>' + [...CONFIG.categories,'Khác'].map(c=>`<option>${esc(c)}</option>`).join('');
+  suggestionForm.elements.productName.value = (new URLSearchParams(location.search).get('q') || '').slice(0,120);
+  const u = Store.user();
+  if (u) { suggestionForm.elements.name.value = u.name; suggestionForm.elements.email.value = u.email; }
+}
+const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length<=254;
+const validPhone = s => /^(?:0\d{9,10}|\+84\d{9,10})$/.test(s);
+function textField(data, field, max, required = false) {
+  const value = String(data[field] || '').trim();
+  if ((required && !value) || value.length>max) throw Error('Vui lòng điền đầy đủ thông tin và đúng giới hạn độ dài.');
+  return value;
+}
+function syncUI() {
+  try { cart = Store.cart(); } catch { cart = []; say('Không thể khôi phục bộ nhớ; vui lòng cho phép lưu trữ và tải lại.'); }
+  updateCartBadge(); basket(); renderAccount();
+}
+window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(Store.prefix)) syncUI(); });
+window.addEventListener('pageshow', syncUI);
+
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  const type = f.dataset.form;
+  if (!type) return;
+  e.preventDefault();
+  if (f.dataset.busy === 'true') return;
+  f.dataset.busy = 'true';
+  const buttons = [...f.querySelectorAll('[type="submit"]')];
+  buttons.forEach(b=>b.disabled=true);
+  const data = Object.fromEntries(new FormData(f));
+  const ownerBefore = Store.user()?.id;
+  try {
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (['register','login','password'].includes(type)) {
+      if (!window.isSecureContext || !crypto.subtle) throw Error('Hãy mở website bằng HTTPS hoặc localhost để sử dụng tài khoản.');
+      const users = Store.users();
+      const email = String(data.email || '').trim().toLowerCase();
+      let u;
+      if (type==='register') {
+        const name = textField(data,'name',100,true);
+        if (!validEmail(email)) throw Error('Email không hợp lệ.');
+        if (users.some(x=>x.email===email)) throw Error('Email đã đăng ký. Vui lòng đăng nhập.');
+        if (data.password.length<8 || data.password.length>256) throw Error('Mật khẩu cần từ 8 đến 256 ký tự.');
+        if (data.password!==data.confirm) throw Error('Mật khẩu xác nhận không khớp.');
+        u = {id:Store.uuid(),name,email,createdAt:new Date().toISOString()};
+        await Store.setPassword(u,data.password);
+        if (Store.user()?.id!==ownerBefore) throw Error('Phiên đăng nhập đã thay đổi. Vui lòng thử lại.');
+        // Re-read after hashing to preserve concurrent changes in other tabs.
+        const latest = Store.users();
+        if (latest.some(x=>x.email===email)) throw Error('Email đã đăng ký.');
+        Store.write('users',[...latest,u]);
+      } else {
+        u = type==='password' ? Store.user() : users.find(x=>x.email===email);
+        const password = type==='password' ? data.old : data.password;
+        if (!u || u.hash!==await Store.digest(password,u.salt,u.passwordVersion)) throw Error('Email hoặc mật khẩu không chính xác.');
+        if (Store.user()?.id!==ownerBefore) throw Error('Phiên đăng nhập đã thay đổi. Vui lòng thử lại.');
+        if (type==='password') {
+          if (data.password.length<8 || data.password.length>256) throw Error('Mật khẩu cần từ 8 đến 256 ký tự.');
+          if (data.password!==data.confirm) throw Error('Mật khẩu xác nhận không khớp.');
+          await Store.setPassword(u,data.password);
+        } else if (u.passwordVersion!=='pbkdf2-v1') await Store.setPassword(u,data.password);
+        const latest = Store.users();
+        const index = latest.findIndex(x=>x.id===u.id);
+        if (index<0 || Store.user()?.id!==ownerBefore) throw Error('Tài khoản hoặc phiên đã thay đổi.');
+        latest[index]=u; Store.write('users',latest);
+      }
+      if (type==='password') { f.reset(); say('Đã lưu mật khẩu mới.'); }
+      else {
+        Store.login(u);
+        location.assign(Store.returnTo(new URLSearchParams(location.search).get('returnTo')));
+      }
+    } else if (type==='suggestion') {
+      const value = {id:Store.uuid(),userId:Store.user()?.id || null,status:'pending',createdAt:new Date().toISOString()};
+      for (const [field,max,required] of [['productName',120,true],['category',80,true],['origin',160],['unit',40],['message',2000],['name',100,true],['email',254],['phone',20]]) value[field]=textField(data,field,max,required);
+      if (![...CONFIG.categories,'Khác'].includes(value.category)) throw Error('Vui lòng chọn danh mục hợp lệ.');
+      if ((!value.email && !value.phone) || (value.email && !validEmail(value.email)) || (value.phone && !validPhone(value.phone))) throw Error('Vui lòng cung cấp email hoặc số điện thoại hợp lệ.');
+      for (const field of ['quantity','desiredPrice']) {
+        value[field]=String(data[field]).trim()==='' ? null : Number(data[field]);
+        if (value[field]!==null && (!Number.isFinite(value[field]) || value[field]<0 || value[field]>(field==='quantity'?1000000:1000000000))) throw Error('Số lượng hoặc mức giá không hợp lệ.');
+      }
+      Store.write('suggestions',[...Store.array('suggestions'),value]);
+      f.reset(); say('Đã lưu đề xuất của bạn.');
+    } else if (['contact','feedback'].includes(type)) {
+      const name = textField(data,'name',100,true);
+      const message = textField(data,'message',2000,true);
+      if (message.length<10) throw Error('Nội dung cần ít nhất 10 ký tự.');
+      const value = {name,message,date:new Date().toISOString()};
+      if (type==='contact') {
+        value.email=textField(data,'email',254,true); value.phone=textField(data,'phone',20);
+        if (!validEmail(value.email) || (value.phone && !validPhone(value.phone))) throw Error('Email hoặc điện thoại không hợp lệ.');
+      } else {
+        value.rating=Number(data.rating);
+        if (!Number.isInteger(value.rating) || value.rating<1 || value.rating>5) throw Error('Mức đánh giá không hợp lệ.');
+      }
+      Store.write(type,[value,...Store.array(type)]);
+      f.reset(); renderFeedbacks(); say('Đã lưu thông tin của bạn.');
+    } else if (type==='checkout') {
+      const u=Store.user();
+      if (!u) throw Error('Vui lòng đăng nhập tài khoản để tiếp tục đặt hàng.');
+      // If the previous order was saved but cart clearing failed, recover and stop this submit.
+      const pending=Store.array('orders').find(o=>o && o.userId===u.id && o.cartCleared===false);
+      if (pending) { Store.cart(u); syncUI(); say('Đã khôi phục đơn hàng trước đó. Xem lịch sử tài khoản.'); return; }
+      const value={};
+      for (const [field,max,required] of [['name',100,true],['phone',20,true],['address',500,true],['timeslot',80,true],['payment',80,true],['note',1000]]) value[field]=textField(data,field,max,required);
+      if (!validPhone(value.phone)) throw Error('Số điện thoại không hợp lệ.');
+      if (!['Giao nhanh 2H','Buổi sáng (08:00 - 11:30)','Buổi chiều (14:00 - 17:30)'].includes(value.timeslot) || !['COD','Chuyển khoản QR'].includes(value.payment)) throw Error('Khung giờ hoặc phương thức thanh toán không hợp lệ.');
+      const current=Store.cart(u);
+      if (!current.length) throw Error('Giỏ hàng của bạn đang trống.');
+      const orders=Store.array('orders');
+      const id=Store.uuid(); let code;
+      do { code='VS-'+Store.uuid().replace(/-/g,'').slice(0,12).toUpperCase(); } while (orders.some(o=>o && o.code===code));
+      const order={...value,id,code,userId:u.id,userEmail:u.email,cart:current,itemsDetail:current.map(x=>{ const p=items.find(p=>p.id===x.id); return {id:p.id,name:p.name,qty:x.qty,price:p.price}; }),...Store.totals(current),status:'created',date:new Date().toISOString(),cartCleared:false};
+      Store.write('orders',[order,...orders]);
+      try { Store.cart(u); } catch { say('Đơn hàng đã lưu; chưa thể dọn giỏ. Hãy cho phép lưu trữ và tải lại để khôi phục, không cần đặt lại.'); return; }
+      syncUI();
+      const el=$('#cart-section');
+      if (el) el.innerHTML=`<div class="order-success-card"><h2>Đơn hàng đã được lưu</h2><p>Mã đơn: <strong>${esc(code)}</strong></p><p>Tổng: ${money(order.total)}</p><a class="button" href="account.html">Xem lịch sử đơn hàng</a></div>`;
+      say('Đã lưu đơn hàng của bạn.');
+    }
+  } catch (err) {
+    say(err.name==='QuotaExceededError' || err.name==='SecurityError' ? 'Không thể lưu dữ liệu: bộ nhớ đầy hoặc bị chặn. Thông tin đã nhập được giữ lại.' : err.message || 'Không thể xử lý yêu cầu.');
+  } finally {
+    f.dataset.busy='false'; buttons.forEach(b=>b.disabled=false);
+  }
+});

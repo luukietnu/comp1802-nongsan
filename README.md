@@ -1,75 +1,90 @@
-# VƯỜN SỚM - Website Bán Nông Sản Sạch Địa Phương
+# VƯỜN SỚM — Website nông sản địa phương
 
-## 1. Giới thiệu & Mục tiêu (Overview & Scope)
+Website bài tập bằng HTML5, CSS3, Vanilla JavaScript, localStorage và Web Crypto API. Gồm 12 sản phẩm và 6 combo mẫu. Không có backend, giao hàng hay thanh toán thực tế; xuất xứ và chứng nhận là dữ liệu minh họa.
 
-**VƯỜN SỚM** là website thương mại điện tử chuyên cung ứng **nông sản sạch của địa phương**, kết nối trực tiếp các hợp tác xã và hộ nông dân tại các vùng nông nghiệp trọng điểm (Đà Lạt, Đơn Dương, Bến Tre, Cái Bè - Tiền Giang, Điện Biên, Gia Lai, Sa Pa) với người tiêu dùng gia đình.
+## Chạy website
 
-Website mang lại trải nghiệm mua sắm thực phẩm sạch tiện lợi và tươi ngon:
-- Đa dạng các mặt hàng rau củ quả hữu cơ, trái cây miệt vườn, gạo sạch giống thuần và đặc sản địa phương.
-- **Tính năng độc đáo: Gợi ý hôm nay nên mua món gì khi tìm kiếm (Smart Buying Recommendations)** giúp khách hàng nhanh chóng chọn đúng món nông sản tươi ngon cho từng nhu cầu bữa ăn gia đình.
-- Mua combo trọn gói 1-chạm hoặc bấm mua ngay từng mặt hàng nông sản trực tiếp từ gợi ý tìm kiếm.
-- Quy trình mua hàng trực tuyến mượt mà, giỏ hàng tự động, miễn phí vận chuyển cho đơn từ 200.000 ₫ và theo dõi đơn hàng tiện lợi.
-
----
-
-## 2. Cấu trúc tệp tin (File Structure)
-
-```
-organic/
-├── index.html              # Trang chủ: Banner, cam kết dịch vụ, nông sản nổi bật, combo gợi ý
-├── products.html           # Gian hàng nông sản & Giỏ hàng: Lọc danh mục, tìm kiếm, combo gợi ý & giỏ đi chợ
-├── about.html              # Câu chuyện nhà vườn: Triết lý canh tác 3 KHÔNG, sứ mệnh hỗ trợ nông dân địa phương
-├── contact.html            # Liên hệ: Địa chỉ kho đóng gói, hotline, biểu mẫu hỗ trợ & hợp tác cung ứng
-├── feedback.html           # Đánh giá & Góp ý: Nhận xét thực tế từ khách hàng về chất lượng nông sản
-├── login.html              # Đăng nhập tài khoản khách hàng thân thiết
-├── register.html           # Đăng ký tài khoản thành viên mới
-├── change-password.html    # Đổi mật khẩu tài khoản
-├── manage.html             # Quản trị nông sản & Theo dõi đơn hàng
-├── js/
-│   ├── data.js             # Dữ liệu 12 mặt hàng nông sản sạch & 6 combo gợi ý mua sắm
-│   └── main.js             # Logic giỏ hàng, dropdown gợi ý mua món gì khi search, lọc danh mục, đặt hàng
-├── css/
-│   ├── style.css           # Bố cục cơ sở và chuẩn typography
-│   ├── identity.css        # Giao diện thương hiệu Vườn Sớm, dropdown gợi ý mua hàng, responsive
-│   └── responsive.css      # Điều hướng hiển thị đa thiết bị
-└── images/                 # Hình ảnh nông sản địa phương, banner và icon
+```sh
+python -m http.server 8000
 ```
 
----
+Mở `http://localhost:8000`. Dùng HTTPS hoặc localhost để Web Crypto hoạt động; không mở bằng `file://`. Không cần Node.js để sử dụng website.
 
-## 3. Các tính năng chính (Key Features)
+## Cấu trúc
 
-1. **Gợi ý nông sản khi tìm kiếm (Search Suggestions):**
-   - Khi nhấp vào thanh tìm kiếm ở Header hoặc trang Sản phẩm, menu gợi ý hiển thị:
-     - **Gợi ý chọn mua hôm nay**: Các mặt hàng nông sản tiêu biểu trong ngày kèm hình ảnh, xuất xứ, giá bán và nút `+ Mua ngay`.
-     - **Chọn nhanh theo nhu cầu**: Các thẻ gợi ý như *Rau nấu canh*, *Rau trộn salad*, *Cam vắt nước*, *Gạo lứt ăn kiêng*, *Khoai bắp ăn sáng*, *Mật ong rừng*, *Nấm khô nấu canh*, *Bưởi tráng miệng*.
-   - Tìm kiếm thời gian thực: Tự động lọc danh sách theo tên nông sản, danh mục hoặc xuất xứ địa phương khi gõ từ khóa.
+| Đường dẫn | Nội dung |
+|---|---|
+| `index.html` | Trang chủ, sản phẩm nổi bật, combo |
+| `products.html` | Tìm kiếm, lọc, sắp xếp, chi tiết và giỏ |
+| `suggest.html` | Đề xuất nông sản muốn mua |
+| `account.html` | Thông tin, giỏ và lịch sử đơn cá nhân |
+| `login.html`, `register.html`, `change-password.html` | Tài khoản |
+| `about.html`, `contact.html`, `feedback.html` | Câu chuyện, liên hệ, góp ý |
+| `manage.html` | Chuyển hướng tương thích sang đề xuất |
+| `js/data.js` | Danh mục chính thức |
+| `js/state.js` | Lưu trữ, migration, xác thực, giỏ và khôi phục |
+| `js/main.js` | Render, tìm kiếm, sự kiện, biểu mẫu |
+| `css/` | Bố cục, nhận diện và responsive |
+| `images/products/`, `images/SOURCES.md` | Ảnh cục bộ và nguồn/giấy phép |
+| `tests/` | Kiểm thử không cần package |
+| `docs/VERIFICATION.md` | Kết quả kiểm thử và giới hạn bàn giao |
 
-2. **Combo nông sản theo nhu cầu bữa ăn:**
-   - Các gói combo phân chia hợp lý: *Combo rau củ nấu canh gia đình*, *Combo trái cây bổ sung vitamin*, *Combo gạo lứt & đậu đen xanh lòng*, *Combo nấm hương Sa Pa & mật ong rừng*, *Combo khoai mật & bắp nếp ăn sáng*, *Combo bí đỏ hồ lô & hạt sen sấy*.
-   - Hiển thị hình ảnh, danh sách nông sản thành phần, đơn giá từng món và nút **Mua trọn bộ này** thêm toàn bộ nguyên liệu vào giỏ với 1 click.
+## Hướng dẫn
 
-3. **Danh mục 12 nông sản sạch địa phương:**
-   - *Rau củ hữu cơ*: Rau cải thìa thủy canh Đà Lạt, Cà chua bi hữu cơ Đơn Dương, Khoai lang mật Langbiang, Bắp nếp sáp Hóc Môn, Bí đỏ hồ lô Đắk Lắk.
-   - *Trái cây miệt vườn*: Cam sành Cái Bè Tiền Giang, Bưởi da xanh ruột hồng Bến Tre.
-   - *Gạo & Ngũ cốc*: Gạo lứt đỏ Điện Biên giống thuần, Đậu đen xanh lòng Mai Châu.
-   - *Đặc sản địa phương*: Mật ong hoa rừng nguyên chất Gia Lai, Nấm hương Sa Pa sấy khô, Hạt sen tươi Huế sấy mộc.
+1. Tìm sản phẩm có dấu hoặc không dấu, lọc danh mục, sắp xếp giá. Dropdown trên header cho phép mua nhanh hoặc mở chi tiết, kể cả từ trang khác.
+2. Thêm từng món hoặc trọn combo vào giỏ khách. Mỗi loại tối đa 50 đơn vị nguyên. Giá combo là tổng thành phần, không có giảm giá 10%.
+3. Chọn Tài khoản → Đăng ký bằng tên, email, mật khẩu 8–256 ký tự và xác nhận. Email được trim/lowercase, không cho đăng ký trùng. Dùng dữ liệu giả khi trình diễn.
+4. Đăng nhập hợp nhất giỏ khách vào giỏ cá nhân theo ID sản phẩm. Đăng xuất trở về giỏ khách, giữ giỏ riêng cho lần đăng nhập sau. Giỏ của A không hiển thị cho B.
+5. Đăng nhập và nhập thông tin giao hàng để **Lưu đơn hàng mẫu**. Đơn dưới 200.000 ₫ có phí 25.000 ₫, từ 200.000 ₫ miễn phí. COD/QR đều là mô phỏng.
+6. Mở Tài khoản của tôi để xem đơn của chính mình, tên/giá tại thời điểm đặt và các khoản tiền. Đổi mật khẩu giữ nguyên giỏ và lịch sử.
+7. Khi không tìm thấy sản phẩm, chọn **Đề xuất nông sản này**. Từ khóa được điền sẵn, không tự gửi. Khách cũng gửi được; cần tên, danh mục và ít nhất email hoặc điện thoại hợp lệ. Đề xuất không thêm sản phẩm vào danh mục.
 
-4. **Giỏ đi chợ & Đặt hàng tiện lợi:**
-   - Xem chi tiết từng món nông sản, điều chỉnh số lượng (+/−), xóa món.
-   - Tự động áp dụng miễn phí vận chuyển cho đơn từ 200.000 ₫.
-   - Đặt hàng tận nhà với lựa chọn khung giờ (Giao nhanh 2h, Sáng, Chiều) và hình thức thanh toán (COD / Chuyển khoản QR).
-   - Hiển thị thông báo xác nhận thành công và sinh mã đơn hàng riêng biệt.
+## Lưu trữ và migration
 
-5. **Khu vực quản lý nông sản & đơn hàng:**
-   - Dành cho nhà vườn/quản trị cập nhật thêm mặt hàng nông sản mới và theo dõi danh sách đơn hàng đã nhận.
+Mọi key có tiền tố `comp1802:organic:`.
 
----
+| Key | Nội dung |
+|---|---|
+| `users` | ID ổn định, tên, email, salt, hash, passwordVersion |
+| `session` | `{id,name,email}`, đối chiếu users; không có mật khẩu/hash/salt |
+| `cart:guest` | Giỏ khách `[{id,qty}]` |
+| `cart:user:<ID>` | Giỏ riêng từng tài khoản |
+| `cart:legacy` | Bản sao giỏ chung cũ |
+| `migration-v5` | Đánh dấu migration xong |
+| `merge-pending` | Nhật ký phục hồi hợp nhất, về null khi xong |
+| `orders` | Owner userId, snapshot sản phẩm, tiền, thời gian, trạng thái, cartCleared |
+| `suggestions` | Nhu cầu, liên hệ, userId hoặc null, pending, thời gian |
+| `contact`, `feedback` | Lời nhắn và góp ý chỉ trên thiết bị |
 
-## 4. Hướng dẫn chạy thử nghiệm (How to Run)
+Tài khoản cũ được bổ sung ID và cập nhật session theo email. SHA-256 cũ vẫn đăng nhập được rồi nâng cấp sang PBKDF2-SHA256 (210.000 vòng, 256 bit). Không lưu mật khẩu thuần. Danh mục lấy trực tiếp CONFIG.items; key items và data-version=vi-v4 cũ được giữ nhưng không còn quyết định nội dung gian hàng.
 
-Khởi chạy bằng bất kỳ máy chủ web tĩnh:
-```bash
-python3 -m http.server 8000
+Giỏ cũ sao lưu một lần. Nếu đang là khách và chưa có giỏ khách mới, chuyển dữ liệu hợp lệ sang giỏ khách. Nếu đang đăng nhập, giỏ không rõ chủ chỉ lưu legacy, không gán vào tài khoản. Đơn cũ thiếu userId giữ nguyên và không hiển thị trong lịch sử cá nhân. Không gọi localStorage.clear().
+
+Hợp nhất bị gián đoạn được khôi phục từ merge-pending. Đơn đã lưu nhưng dọn giỏ thất bại được khôi phục từ cartCleared, tránh đặt lại. Lỗi ghi bộ nhớ không báo thành công. Storage event đồng bộ nhiều tab; thao tác giỏ luôn đọc tài khoản hiện hành. localStorage không có giao dịch đa tab: hai thao tác ghi thực sự đồng thời vẫn có thể ghi đè nhau.
+
+## Giới hạn
+
+- Dữ liệu chỉ trên trình duyệt/nguồn web hiện tại, không đồng bộ giữa thiết bị, localhost và tên miền thật.
+- Phân tách giỏ/lịch sử là logic ứng dụng, không phải phân quyền server. DevTools có thể đọc/sửa dữ liệu. Không dùng mật khẩu thật hoặc thông tin nhạy cảm.
+- Đề xuất/liên hệ chưa gửi tới cửa hàng, đơn không được xử lý thực tế, QR không xác nhận thanh toán. Đánh giá mặc định ghi rõ minh họa. Không có tích điểm/voucher.
+- Ảnh chỉ minh họa loại sản phẩm, không chứng minh vùng trồng. Một số ảnh chưa xác minh đúng giống; xem images/SOURCES.md. Banner và mật ong kế thừa chưa có hồ sơ giấy phép từ repository gốc.
+
+## Kiểm thử
+
+```sh
+node --check js/data.js
+node --check js/state.js
+node --check js/main.js
+node tests/state.test.cjs
+node tests/structure.test.cjs
 ```
-Truy cập `http://localhost:8000` trên trình duyệt.
+
+Node chỉ dành cho kiểm thử. Không có npm build. Xem docs/VERIFICATION.md cho kiểm thử trình duyệt thực tế.
+
+## GitHub Pages
+
+Giữ nguyên `.github/workflows/jekyll-gh-pages.yml`. Tài nguyên và điều hướng dùng đường dẫn tương đối, hỗ trợ project site dưới `/comp1802-nongsan/`. Trong Settings → Pages chọn GitHub Actions; workflow chạy khi bạn push nhánh main hoặc chạy thủ công.
+
+## Quyền sử dụng ảnh
+
+Xem [images/SOURCES.md](images/SOURCES.md) cho từng ảnh, tác giả, giấy phép và thay đổi nén/kích thước. Ảnh CC BY-SA giữ giấy phép tương ứng; MIT của mã nguồn không thay giấy phép ảnh. Font Noto Serif dùng `fonts/OFL.txt`.

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/identity.css">
   <script defer src="js/data.js"></script>
+  <script defer src="js/state.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body class="shop organic page-register" style="--accent:#2e6027;--paper:#fff">
@@ -26,7 +27,7 @@
         </form>
       </div>
       <div class="market-account">
-        <a href="login.html">Tài khoản</a>
+        <a data-account-link href="login.html">Tài khoản</a>
         <a href="products.html#basket" class="cart-link-btn cart-link-text">Giỏ đi chợ <span class="badge-count cart-count-badge">0</span> →</a>
       </div>
     </div>
@@ -36,7 +37,7 @@
       <a href="about.html">Câu chuyện nhà vườn</a>
       <a href="contact.html">Liên hệ</a>
       <a href="feedback.html">Đánh giá & Góp ý</a>
-      <a href="manage.html">Quản lý nông sản</a>
+      <a href="suggest.html">Đề xuất nông sản</a>
     </nav>
   </header>
 
@@ -46,12 +47,12 @@
         <img src="images/banner.jpg" alt="Vườn rau sạch tươi ngon">
         <div>
           <h2>VƯỜN SỚM</h2>
-          <p>Trở thành thành viên để tích điểm mua sắm nông sản sạch và nhận thông báo các đợt rau trái thu hoạch sớm.</p>
+          <p>Tạo tài khoản để quản lý giỏ hàng và theo dõi đơn hàng.</p>
         </div>
       </aside>
       <div class="narrow">
         <h1>Tạo tài khoản</h1>
-        <p>Đăng ký thành viên để nhận voucher ưu đãi và quản lý giỏ hàng đi chợ tiện lợi.</p>
+        <p>Đăng ký để quản lý giỏ hàng và lịch sử đơn hàng.</p>
         <div id="account"></div>
         <form data-form="register">
           <label>Họ và tên đầy đủ *
@@ -68,7 +69,7 @@
           </label>
           <button type="submit" class="button" style="width: 100%;">Hoàn tất đăng ký</button>
         </form>
-        <p style="margin-top: 20px; font-size: 13px;">Đã có tài khoản? <a href="login.html"><strong>Đăng nhập tại đây</strong></a></p>
+        <p style="margin-top: 20px; font-size: 0.9375rem;">Đã có tài khoản? <a href="login.html"><strong>Đăng nhập tại đây</strong></a></p>
       </div>
     </div>
 
@@ -83,7 +84,7 @@
         <a href="feedback.html">Đánh giá</a> · 
         <a href="about.html">Về chúng tôi</a> · 
         <a href="change-password.html">Đổi mật khẩu</a> · 
-        <a href="manage.html">Quản lý nông sản</a>
+        <a href="suggest.html">Đề xuất nông sản</a>
       </span>
     </div>
   </footer>

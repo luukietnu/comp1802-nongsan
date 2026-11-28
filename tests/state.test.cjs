@@ -1,0 +1,32 @@
+/* Developer-only regression checks; node tests/state.test.cjs */
+const {readFileSync}=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const {webcrypto}=require('node:crypto');
+let passed=0;
+async function test(name,run) { await run(); console.log('PASS '+name); passed++; }
+function fixture(seed={}) {
+  const data=new Map(Object.entries(seed).map(([k,v])=>['comp1802:organic:'+k,JSON.stringify(v)]));
+  let fail=()=>false;
+  const context=vm.createContext({crypto:webcrypto, TextEncoder, window:{isSecureContext:true},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>{if(fail(k,v))throw new Error('Storage blocked');data.set(k,v);}}});
+  vm.runInContext(readFileSync('js/data.js','utf8')+'\n'+readFileSync('js/state.js','utf8')+'\nglobalThis.S=Store;',context);
+  return {s:context.S,fail:fn=>{fail=fn;},data,eval:code=>vm.runInContext(code,context)};
+}
+const plain=x=>JSON.parse(JSON.stringify(x));
+(async()=>{
+  await test('catalog ignores vi-v4 overrides',()=>{const f=fixture({items:[{id:999}], 'data-version':'vi-v4'});assert.equal(f.eval('CONFIG.items.length'),12);assert.ok(f.eval('CONFIG.items[0].image').includes('products/'));});
+  await test('legacy users and session retain stable IDs',()=>{const f=fixture({users:[{email:' A@EXAMPLE.COM ',name:'A',salt:'s',hash:'h'}],session:{email:'a@example.com',name:'A'}});f.s.migrate();const id=f.s.user().id;f.s.migrate();assert.equal(f.s.user().id,id);});
+  await test('legacy cart archived, guest import happens once',()=>{const f=fixture({cart:[{id:4,qty:2}]});f.s.migrate();f.s.setCart([{id:4,qty:3}]);f.s.migrate();assert.deepEqual(plain(f.s.cart()),[{id:4,qty:3}]);assert.equal(f.s.read('cart:legacy',[])[0].qty,2);});
+  await test('unowned legacy cart never assigned to signed-in user',()=>{const f=fixture({users:[{id:'a',email:'a@x.vn'}],session:{id:'a',email:'a@x.vn'},cart:[{id:4,qty:2}],orders:[{code:'old'}]});f.s.migrate();assert.equal(f.s.cart().length,0);assert.equal(f.s.array('orders').length,1);assert.equal(f.s.read('cart:legacy',[]).length,1);});
+  await test('corrupt and duplicate quantities normalized',()=>{const f=fixture();assert.deepEqual(plain(f.s.normalize([null,{id:1,qty:49},{id:1,qty:4},{id:2,qty:0},{id:3,qty:-1},{id:4,qty:1.5},{id:5,qty:Infinity},{id:999,qty:2},{id:'2',qty:1}])),[{id:1,qty:50}]);});
+  await test('accounts A and B have isolated persistent carts',()=>{const f=fixture();const a={id:'a',email:'a@x.vn'},b={id:'b',email:'b@x.vn'};f.s.write('users',[a,b]);f.s.login(a);f.s.setCart([{id:4,qty:3}]);f.s.logout();assert.equal(f.s.cart().length,0);f.s.login(b);assert.equal(f.s.cart().length,0);f.s.setCart([{id:7,qty:2}]);f.s.logout();f.s.login(a);assert.deepEqual(plain(f.s.cart()),[{id:4,qty:3}]);});
+  await test('guest merges once and coalesces duplicate products',()=>{const f=fixture();const a={id:'a',email:'a@x.vn'};f.s.write('users',[a]);f.s.setCart([{id:4,qty:2},{id:3,qty:1}]);f.s.setCart([{id:4,qty:1},{id:7,qty:2}],a);f.s.login(a);f.s.login(a);assert.deepEqual(plain(f.s.cart()),[{id:4,qty:3},{id:7,qty:2},{id:3,qty:1}]);});
+  await test('merge recovers after guest clearing fails without doubling',()=>{const f=fixture();const a={id:'a',email:'a@x.vn'};f.s.write('users',[a]);f.s.setCart([{id:4,qty:2}]);f.s.setCart([{id:4,qty:1}],a);f.fail(k=>k.endsWith('cart:guest'));assert.throws(()=>f.s.login(a));f.fail(()=>false);f.s.login(a);assert.deepEqual(plain(f.s.cart()),[{id:4,qty:3}]);assert.equal(f.s.cart(null).length,0);});
+  await test('write failure retains prior cart and guest data',()=>{const f=fixture();f.s.setCart([{id:4,qty:2}]);f.fail(()=>true);assert.throws(()=>f.s.setCart([{id:7,qty:1}]));f.fail(()=>false);assert.deepEqual(plain(f.s.cart()),[{id:4,qty:2}]);});
+  await test('pending saved order recovery empties only its owner cart',()=>{const f=fixture();const a={id:'a',email:'a@x.vn'},b={id:'b',email:'b@x.vn'};f.s.write('users',[a,b]);f.s.setCart([{id:4,qty:2}],a);f.s.setCart([{id:7,qty:1}],b);f.s.write('orders',[{id:'o',userId:'a',cartCleared:false}]);assert.equal(f.s.cart(a).length,0);assert.equal(f.s.cart(b).length,1);assert.equal(f.s.array('orders')[0].cartCleared,true);});
+  await test('shipping 199000, 200000 and 201000 boundaries',()=>{const f=fixture();f.eval('CONFIG.items.push({id:91,price:199000},{id:92,price:200000},{id:93,price:201000})');assert.equal(f.s.totals([{id:91,qty:1}]).shipping,25000);assert.equal(f.s.totals([{id:92,qty:1}]).shipping,0);assert.equal(f.s.totals([{id:93,qty:1}]).shipping,0);assert.equal(f.s.totals([]).shipping,0);});
+  await test('external and traversal returnTo rejected',()=>{const f=fixture();for(const url of ['https://evil.test','//evil.test','products.html/../../evil','../index.html','products.html\\evil',null])assert.equal(f.s.returnTo(url),'account.html');assert.equal(f.s.returnTo('products.html#basket'),'products.html#basket');});
+  await test('SHA256 legacy verifies; PBKDF2 upgrade verifies new password',async()=>{const f=fixture();const hash=await f.s.digest('sample-password','salt');assert.equal(hash.length,64);const u={};await f.s.setPassword(u,'new-password');assert.equal(u.passwordVersion,'pbkdf2-v1');assert.equal(u.hash,await f.s.digest('new-password',u.salt,u.passwordVersion));assert.notEqual(u.hash,await f.s.digest('wrong-password',u.salt,u.passwordVersion));});
+  await test('invalid session and malformed arrays fail closed',()=>{const f=fixture({session:{id:'forged',email:'none'},users:{bad:true},orders:{bad:true}});f.s.migrate();assert.equal(f.s.user(),null);assert.deepEqual(plain(f.s.array('orders')),[]);});
+  console.log(`${passed} regression checks passed`);
+})().catch(e=>{console.error(e);process.exitCode=1;});
